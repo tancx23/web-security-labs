@@ -1,13 +1,14 @@
 # Path Traversal
 
-[Portfolio](../../README.md) · [Report template](../../templates/report.md)
+[Portfolio](../../README.md) · [Trang chính](../../README.vi.md)
 
-## 01 · File path traversal, simple case
+## PT-01 · File path traversal, simple case
 
-[Full report](01-simple-case/README.md) · [Executive summary](01-simple-case/README.en.md)
+| Language | Report | Summary | Evidence |
+| --- | --- | --- | --- |
+| English | [Full report](01-simple-case/README.md) | [Executive summary](01-simple-case/README.en.md) | [Capture 4](01-simple-case/evidence/PT-01-04-response.png) |
+| Tiếng Việt | [Báo cáo kỹ thuật](01-simple-case/README.vi.md) | [Bản tóm tắt](01-simple-case/summary.vi.md) | [Ảnh 4](01-simple-case/evidence/PT-01-04-response.png) |
 
-The product image service returned account records under a JPEG content type. The report compares four Burp Suite captures, describes the confirmed disclosure and explains which application logs could help a SOC analyst distinguish it from an ordinary image request.
+Two responses had the same HTTP status and media type. The response bodies showed that one contained a product image and the other disclosed Linux account data.
 
-## Review questions
-
-Which files may the service read? How can analysts verify an access decision without collecting the contents of a file?
+Hai phản hồi có cùng mã HTTP và kiểu nội dung. Khi đối chiếu phần thân phản hồi, tôi xác định một phản hồi chứa ảnh sản phẩm, phản hồi còn lại làm lộ thông tin tài khoản Linux.

@@ -1,4 +1,6 @@
-# File path traversal, simple case
+# Lab 01 · File path traversal, simple case
+
+**English** | [Tiếng Việt](README.vi.md)
 
 [Portfolio](../../../README.md) · [Path Traversal](../README.md) · [Executive summary](README.en.md) · [Evidence](#evidence) · [SOC analysis](#soc-analysis)
 
@@ -18,16 +20,16 @@ The image service should return only authorized product images. Capture 1 shows 
 
 | Capture | HTTP status | Declared type | Content-Length | Observed response body |
 | :---: | --- | --- | ---: | --- |
-| 1 | 200 OK | `image/jpeg` | 166,515 | Binary JPEG data for product image `9.jpg` |
-| 2 | 400 Bad Request | `application/json` | 14 | `"No such file"` |
-| 3 | 400 Bad Request | `application/json` | 14 | `"No such file"` |
-| 4 | 200 OK | `image/jpeg` | 2,316 | Plain-text Linux account records |
+| [1](evidence/PT-01-01-product-image.png) | 200 OK | `image/jpeg` | 166,515 | Binary JPEG data for product image `9.jpg` |
+| [2](evidence/PT-01-02-file-error.png) | 400 Bad Request | `application/json` | 14 | `"No such file"` |
+| [3](evidence/PT-01-03-file-error.png) | 400 Bad Request | `application/json` | 14 | `"No such file"` |
+| [4](evidence/PT-01-04-response.png) | 200 OK | `image/jpeg` | 2,316 | Plain-text Linux account records |
 
 ### Capture 1 · Expected product image
 
 Burp shows a JPEG response with binary data after the headers. The table uses the `Content-Length` value of 166,515 bytes. Burp’s HTTP history separately lists 166,611 in the Length column.
 
-![Burp Proxy response showing HTTP 200, image/jpeg, Content-Length 166515 and the start of the binary image body](evidence/01-product-image.png)
+![Burp Proxy response showing HTTP 200, image/jpeg, Content-Length 166515 and the start of the binary image body](evidence/PT-01-01-product-image.png)
 
 ### Captures 2 and 3 · File errors
 
@@ -35,19 +37,17 @@ Both responses returned the same 14-byte JSON error. These errors establish that
 
 | Capture 2 | Capture 3 |
 | --- | --- |
-| ![Capture 2 showing HTTP 400 and No such file](evidence/02-file-error.png) | ![Capture 3 showing HTTP 400 and No such file](evidence/03-file-error.png) |
+| ![Capture 2 showing HTTP 400 and No such file](evidence/PT-01-02-file-error.png) | ![Capture 3 showing HTTP 400 and No such file](evidence/PT-01-03-file-error.png) |
 
 ### Capture 4 · Account records labeled as a JPEG
 
 The server again declared `image/jpeg` and returned `200 OK`. A legitimate thumbnail could also be 2,316 bytes, so the size alone would be inconclusive.
 
-![Burp Repeater response showing HTTP 200, image/jpeg and Content-Length 2316](evidence/04-response-headers.png)
+![Capture 4 in Burp Repeater. The JPEG response header and plain-text system account records appear in the same response.](evidence/PT-01-04-response.png)
 
-**What confirmed the disclosure?** The original response contained repeated seven-field text records with account names, password placeholders, user and group IDs, descriptions, home directories and login shells. The excerpt below shows only the shell field from two consecutive records in that same response.
+**What confirmed the disclosure?** Starting at line 6, the body contains plain-text records with seven colon-separated fields. Each record includes an account name, password placeholder, user and group IDs, description, home directory and login shell. This structure matches the Linux account file `/etc/passwd`.
 
-![Two consecutive records end with the text /usr/sbin/nologin](evidence/04-field-excerpt.png)
-
-> **Evidence handling.** These are excerpts from four original Burp Suite screenshots. The request panes, session cookies, lab hostname and identifying account fields are excluded. Capture 4 is shown in two separate excerpts.
+> All four images show excerpts from the Burp Suite response pane. Capture 4 includes only standard system entries. The request pane, session cookie, lab hostname and lab-specific user records are omitted.
 
 ## Impact and root cause
 
