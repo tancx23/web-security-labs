@@ -1,9 +1,13 @@
 # Path Traversal
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
 ## 01 · File path traversal, simple case
 
-[Tiếng Việt](01-simple-case/README.md) · [English](01-simple-case/README.en.md)
+[Full report](01-simple-case/README.md) · [Executive summary](01-simple-case/README.en.md)
 
-Báo cáo đối chiếu bốn phản hồi HTTP của dịch vụ ảnh sản phẩm. Hai phản hồi cùng mã trạng thái và kiểu nội dung nhưng chỉ một phản hồi chứa dữ liệu ảnh. Phần phân tích nêu rõ dữ liệu tài khoản đã lộ và giới hạn của bằng chứng.
+The product image service returned account records under a JPEG content type. The report compares four Burp Suite captures, describes the confirmed disclosure and explains which application logs could help a SOC analyst distinguish it from an ordinary image request.
+
+## Review questions
+
+Which files may the service read? How can analysts verify an access decision without collecting the contents of a file?

@@ -1,11 +1,11 @@
 # Business logic vulnerabilities
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Quy tắc nghiệp vụ nào phải luôn đúng trước và sau mỗi giao dịch? Dữ liệu nào xác nhận trạng thái cuối cùng?
+Which business rule must hold before and after a transaction? Which record establishes the final state?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

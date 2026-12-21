@@ -1,11 +1,11 @@
 # Web cache deception
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Nội dung nào cần giữ riêng theo từng người dùng? Quy tắc nào quyết định phản hồi có được lưu vào bộ nhớ đệm hay không?
+Which responses must remain private to each user? How does the service decide whether a shared cache may store them?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

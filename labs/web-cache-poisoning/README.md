@@ -1,11 +1,11 @@
 # Web cache poisoning
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Các phản hồi nào được phép chia sẻ qua bộ nhớ đệm? Dựa vào trường nào trong nhật ký để xác định phiên bản phản hồi đã gửi?
+Which responses may a shared cache serve to multiple users? Which log fields identify the response version it served?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

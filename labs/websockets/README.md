@@ -1,11 +1,11 @@
 # WebSockets
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Quyền của người dùng được duy trì thế nào trong quá trình kết nối? Khi phiên hết hạn, dịch vụ ghi nhận sự kiện gì?
+How does the service enforce permissions throughout a connection? What does it record when the session expires?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

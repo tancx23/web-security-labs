@@ -1,11 +1,11 @@
 # File upload vulnerabilities
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Loại tệp nào được lưu và ai được phép đọc? Có thể đối chiếu quyết định tiếp nhận tệp với kết quả xử lý ở đâu?
+Which file types may the service store, and who may read them? Which records link the upload decision to subsequent processing?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

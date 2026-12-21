@@ -1,11 +1,11 @@
 # OS command injection
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Tác vụ nào thực sự cần quyền hệ điều hành? Phạm vi quyền của dịch vụ được giới hạn như thế nào?
+Which tasks require operating system privileges? What limits the permissions of the service account?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

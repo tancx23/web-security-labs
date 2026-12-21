@@ -1,11 +1,11 @@
 # Server-side template injection
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Ứng dụng phân tách mẫu hiển thị và dữ liệu người dùng ra sao? Dịch vụ dựng trang có quyền truy cập những tài nguyên nào?
+How does the application keep template logic separate from user data? Which resources can the rendering service access?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

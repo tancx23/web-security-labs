@@ -1,11 +1,11 @@
 # API testing
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-API kiểm soát quyền trên đối tượng và trường dữ liệu ở đâu? Mã yêu cầu nào liên kết được các dịch vụ liên quan?
+How does the API enforce access rules for individual objects and fields? Which request ID links the relevant services?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

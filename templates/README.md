@@ -1,18 +1,18 @@
-# Thêm báo cáo vào portfolio
+# Writing a lab report
 
-[Trang chính](../README.md) · [Mẫu tiếng Việt](report.vi.md) · [Ví dụ song ngữ](../labs/path-traversal/01-simple-case/README.md)
+[Portfolio](../README.md) · [Report template](report.md) · [Example report](../labs/path-traversal/01-simple-case/README.md)
 
-## Khi thêm một bài
+## Add a report
 
-1. Mở thư mục chủ đề trong `labs/`. Đặt tên mới theo số thứ tự trong thư mục, ví dụ `02-ten-bai.md`. Đây là số riêng của portfolio.
-2. Dùng **Add file → Create new file** và dán nội dung báo cáo, hoặc kéo tệp Markdown đã soạn vào thư mục qua **Add file → Upload files**.
-3. Kiểm tra bản xem trước. Xóa thông tin phiên, định danh môi trường riêng, dữ liệu cá nhân và thông tin khách hàng khỏi cả văn bản, ảnh và tên tệp.
-4. Ghi tên bài vào thông điệp commit rồi lưu. Tệp mới xuất hiện trong danh sách tệp của chủ đề. Trang chính đã liên kết tới thư mục này, nên không cần sửa mục lục cho mỗi bài.
+1. Open the relevant folder under `labs/`. Choose the next available number in that folder, for example `02-case-title.md`.
+2. Copy the Markdown from the report template into a new file or upload a completed report.
+3. Preview the report and check its links. Remove session data, private hostnames, customer details and personal information from text, images and filenames.
+4. Use the case title in the commit message. The report will appear in the topic folder. The portfolio index already links to that folder.
 
-## Khi bài có nhiều ngôn ngữ
+## Organize supporting files
 
-Dùng một thư mục riêng, ví dụ `02-ten-bai/`, rồi đặt hai bản dịch trong `README.md` và `README.en.md`. Trang chính chỉ cần cập nhật khi muốn giới thiệu bài nổi bật khác hoặc thêm chủ đề mới.
+For a case with several files, create a folder such as `02-case-title/`. Put the main report in `README.md` and use relative links for any supporting documents.
 
-## Khi PortSwigger thêm chủ đề
+## Maintain the index
 
-Tạo `labs/ten-chu-de/README.md` và thêm đường dẫn tới thư mục mới vào bảng tương ứng trên trang chính. Danh mục được duy trì thủ công.
+Update the portfolio home page when adding a new topic or changing the featured case. Link each topic to its folder and count each case only once, regardless of the number of supporting documents.

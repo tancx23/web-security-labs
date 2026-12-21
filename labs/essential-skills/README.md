@@ -1,11 +1,11 @@
 # Essential skills
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Bằng chứng nào trực tiếp hỗ trợ kết luận? Chi tiết nào cần thêm dữ liệu để xác minh?
+Which observations directly support the finding? What additional evidence would resolve the remaining uncertainty?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

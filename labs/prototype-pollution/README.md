@@ -1,11 +1,11 @@
 # Prototype pollution
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Ứng dụng quy định những thuộc tính nào được phép cập nhật? Cơ chế nào bảo vệ cấu hình mặc định?
+Which properties may the application update? How does it protect default settings from unintended changes?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

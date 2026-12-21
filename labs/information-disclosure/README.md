@@ -1,11 +1,11 @@
 # Information disclosure
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Phản hồi tiết lộ dữ liệu nào ngoài nhu cầu của người dùng? Chi tiết nào chỉ nên xuất hiện trong nhật ký nội bộ?
+Which parts of the response exceed what the user needs? Which details belong in restricted diagnostic logs?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

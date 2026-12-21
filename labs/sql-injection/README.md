@@ -1,11 +1,11 @@
 # SQL injection
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Tầng truy cập dữ liệu tách câu lệnh và giá trị đầu vào như thế nào? Nhật ký lỗi có che dữ liệu nhạy cảm không?
+How does the data access layer separate SQL statements from input values? Which sensitive fields does it exclude from error logs?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

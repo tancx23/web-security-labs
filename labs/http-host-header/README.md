@@ -1,11 +1,11 @@
 # HTTP Host header attacks
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Máy chủ xác định tên miền chính thức bằng cấu hình nào? Ứng dụng phân biệt thông tin từ proxy tin cậy ra sao?
+Where does the service define its canonical hostname? How does it identify which proxy information to trust?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

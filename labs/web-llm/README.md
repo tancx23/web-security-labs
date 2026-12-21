@@ -1,11 +1,11 @@
 # Web LLM attacks
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Ứng dụng kiểm soát quyền của công cụ do mô hình sử dụng ra sao? Thao tác nào cần người dùng xác nhận?
+How does the application limit the permissions of tools available to the model? Which actions require explicit user approval?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

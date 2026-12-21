@@ -1,11 +1,11 @@
 # HTTP request smuggling
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Các thành phần trung gian có nhất quán khi xác định ranh giới thông điệp HTTP không? Trường nào giúp đối chiếu nhật ký giữa các tầng?
+Do the services along the request path agree on HTTP message boundaries? Which identifiers allow analysts to compare their logs?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

@@ -1,11 +1,11 @@
 # NoSQL injection
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Ứng dụng giới hạn kiểu dữ liệu và trường truy vấn ra sao? Dữ liệu nhận dạng nào cần che trong nhật ký?
+How does the application enforce expected field names and data types? Which identifiers should it omit from logs?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

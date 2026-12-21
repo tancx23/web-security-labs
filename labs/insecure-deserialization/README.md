@@ -1,11 +1,11 @@
 # Insecure deserialization
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Dịch vụ chấp nhận những kiểu dữ liệu nào? Khi dữ liệu không đúng định dạng, ứng dụng xử lý lỗi thế nào?
+Which data types does the service accept? How does it handle unexpected data without exposing internal details?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

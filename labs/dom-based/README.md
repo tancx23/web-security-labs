@@ -1,11 +1,11 @@
 # DOM-based vulnerabilities
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Thành phần giao diện nào hiển thị dữ liệu động? Cách hiển thị có giữ dữ liệu ở dạng văn bản khi thích hợp không?
+Which interface components display dynamic content? When should the browser treat that content as plain text?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.

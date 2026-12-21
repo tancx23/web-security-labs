@@ -1,11 +1,11 @@
 # GraphQL API vulnerabilities
 
-[Trang chính](../../README.md) · [Mẫu báo cáo](../../templates/report.vi.md)
+[Portfolio](../../README.md) · [Report template](../../templates/report.md)
 
-## Câu hỏi phân tích
+## Review questions
 
-Quyền xem dữ liệu được kiểm soát theo từng trường như thế nào? Nhật ký có cho biết thao tác nào bị từ chối không?
+How does the service enforce field-level permissions? Can an analyst identify a denied operation without logging sensitive variables?
 
-## Báo cáo
+## Reports
 
-Các báo cáo của chủ đề này được lưu theo từng bài trong danh sách tệp phía trên.
+Reports for this topic appear in the file list above.
