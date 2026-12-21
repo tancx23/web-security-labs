@@ -1,75 +1,87 @@
-# Web Security Labs
+# File path traversal, simple case
 
-**[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · SOC analysis
+**English** | [Tiếng Việt](README.vi.md)
 
-I document web security findings from controlled labs and connect them to the evidence a SOC analyst would need to investigate a similar event. Each report explains what the evidence establishes, what remains uncertain and how to verify a fix.
+[Portfolio](../../../README.md) · [Path Traversal](../README.md) · [Executive summary](README.en.md) · [Evidence](#evidence) · [SOC analysis](#soc-analysis)
 
-[Featured report](labs/path-traversal/01-simple-case/README.md) · [Topic index](#topic-index) · [Report template](templates/report.md)
+**The product image service returned Linux account records from `/etc/passwd` while labeling the response as a JPEG.** I confirmed the disclosure by comparing the response bodies in four Burp Suite captures. The status code and media type were identical for the valid image and the exposed file.
 
-## Featured case study · Path traversal
+| Scope | Details |
+| --- | --- |
+| Environment | [PortSwigger Web Security Academy](https://portswigger.net/web-security/file-path-traversal/lab-simple) · Training lab |
+| Affected feature | Product image delivery · `GET /image` · `filename` parameter |
+| Classification | [CWE-22 · Path Traversal](https://cwe.mitre.org/data/definitions/22.html) |
+| Evidence | Burp Suite Proxy HTTP history and Repeater, captures 1–4 |
+| Status | Disclosure confirmed in the lab · Remediation unverified |
 
-**How did a response labeled as a JPEG reveal Linux account data?**
+## Evidence
 
-I compared four HTTP responses in Burp Suite. Two shared the same status and declared media type, yet their contents differed.
+The image service should return only authorized product images. Capture 1 shows the expected behavior. Capture 4 shows where that boundary failed.
 
-| Observation | Product image | File disclosure |
-| --- | --- | --- |
-| HTTP status | 200 OK | 200 OK |
-| Content-Type | `image/jpeg` | `image/jpeg` |
-| Content-Length | 166,515 bytes | 2,316 bytes |
-| Response body | JPEG data | Linux account records |
+| Capture | HTTP status | Declared type | Content-Length | Observed response body |
+| :---: | --- | --- | ---: | --- |
+| 1 | 200 OK | `image/jpeg` | 166,515 | Binary JPEG data for product image `9.jpg` |
+| 2 | 400 Bad Request | `application/json` | 14 | `"No such file"` |
+| 3 | 400 Bad Request | `application/json` | 14 | `"No such file"` |
+| 4 | 200 OK | `image/jpeg` | 2,316 | Plain-text Linux account records |
 
-The response body confirmed the disclosure. To distinguish these events in production logs, I would record the resource ID and authorization decision, then correlate them with the access log using a request ID.
+### Capture 1 · Expected product image
 
-**[Read the full report](labs/path-traversal/01-simple-case/README.md)** · [Executive summary](labs/path-traversal/01-simple-case/README.en.md)
+Burp shows a JPEG response with binary data after the headers. The table uses the `Content-Length` value of 166,515 bytes. Burp’s HTTP history separately lists 166,611 in the Length column.
 
-## Topic index
+![Burp Proxy response showing HTTP 200, image/jpeg, Content-Length 166515 and the start of the binary image body](evidence/01-product-image.png)
 
-The 32 topics below organize my study plan. Each folder contains review questions or published reports. The featured case study is the first completed report.
+### Captures 2 and 3 · File errors
 
-### Server-side (14)
+Both responses returned the same 14-byte JSON error. These errors establish that two requests failed. They do not tell us whether the application enforced a directory restriction.
 
-- [SQL injection](labs/sql-injection/)
-- [Authentication](labs/authentication/)
-- [Path Traversal](labs/path-traversal/)
-- [OS command injection](labs/os-command-injection/)
-- [Business logic vulnerabilities](labs/business-logic/)
-- [Information disclosure](labs/information-disclosure/)
-- [Access control vulnerabilities](labs/access-control/)
-- [File upload vulnerabilities](labs/file-upload/)
-- [Race conditions](labs/race-conditions/)
-- [Server-side request forgery (SSRF)](labs/ssrf/)
-- [XML external entity (XXE) injection](labs/xxe/)
-- [NoSQL injection](labs/nosql-injection/)
-- [API testing](labs/api-testing/)
-- [Web cache deception](labs/web-cache-deception/)
+| Capture 2 | Capture 3 |
+| --- | --- |
+| ![Capture 2 showing HTTP 400 and No such file](evidence/02-file-error.png) | ![Capture 3 showing HTTP 400 and No such file](evidence/03-file-error.png) |
 
-### Client-side (6)
+### Capture 4 · Account records labeled as a JPEG
 
-- [Cross-site scripting (XSS)](labs/xss/)
-- [Cross-site request forgery (CSRF)](labs/csrf/)
-- [Cross-origin resource sharing (CORS)](labs/cors/)
-- [Clickjacking](labs/clickjacking/)
-- [DOM-based vulnerabilities](labs/dom-based/)
-- [WebSockets](labs/websockets/)
+The server again declared `image/jpeg` and returned `200 OK`. A legitimate thumbnail could also be 2,316 bytes, so the size alone would be inconclusive.
 
-### Advanced (12)
+![Burp Repeater response showing HTTP 200, image/jpeg and Content-Length 2316](evidence/04-response-headers.png)
 
-- [Insecure deserialization](labs/insecure-deserialization/)
-- [MCP server vulnerabilities](labs/mcp/)
-- [Web LLM attacks](labs/web-llm/)
-- [GraphQL API vulnerabilities](labs/graphql/)
-- [Server-side template injection](labs/server-side-template-injection/)
-- [Web cache poisoning](labs/web-cache-poisoning/)
-- [HTTP Host header attacks](labs/http-host-header/)
-- [HTTP request smuggling](labs/http-request-smuggling/)
-- [OAuth authentication](labs/oauth/)
-- [JWT](labs/jwt/)
-- [Prototype pollution](labs/prototype-pollution/)
-- [Essential skills](labs/essential-skills/)
+**What confirmed the disclosure?** The original response contained repeated seven-field text records with account names, password placeholders, user and group IDs, descriptions, home directories and login shells. The excerpt below shows only the home directory and login shell fields from two consecutive records in that same response.
 
----
+![Two records show the directories /bin and /dev, both with the shell /usr/sbin/nologin](evidence/04-field-excerpt.png)
 
-[Academy topic directory](https://portswigger.net/web-security/all-topics) · [Writing a report](templates/README.md)
+> **Evidence handling.** These are excerpts from four original Burp Suite screenshots. The request panes, session cookies, lab hostname and identifying account fields are excluded. Capture 4 is shown in two separate excerpts.
 
-All examples come from training environments. I omit session data, private hostnames and individual account records from public reports.
+## Impact and root cause
+
+**Confirmed impact.** The service disclosed local account names, numeric IDs, home directories and login shells. The password field displayed a placeholder. The captures provide no evidence of plaintext password disclosure, file modification or command execution.
+
+**Likely cause.** The service failed to limit the file it returned to the permitted image collection. Source code and server logs were unavailable, so the exact path resolution logic and the service account's wider read permissions remain unknown.
+
+## Remediation and acceptance criteria
+
+The following checks are proposed for the application owner. All remain pending.
+
+| Recommended change | Evidence required to close the finding |
+| --- | --- |
+| Map each image ID to an approved catalog entry and check access before opening the file. | A valid request returns the correct product image. A request for an unapproved resource returns no file content. |
+| If filenames remain necessary, resolve the actual file location, including symbolic links, and enforce the allowed directory boundary with filesystem APIs. | Application tests show that resources outside the allowed directory are rejected before any file read. |
+| Limit the image service's filesystem access to its required assets. | A permissions review confirms the service cannot read unrelated files in the deployment environment. |
+| Record resource decisions without storing sensitive request data. | An analyst can trace a denied request across logs using a request ID, with no session values or raw response bodies in the events. |
+
+## SOC analysis
+
+A rule based on `200 OK` and `image/jpeg` would treat captures 1 and 4 alike. The missing evidence in ordinary access logs is **which resource the application actually served**.
+
+I would correlate the access log and application event using a server-generated request ID. The application should record the resource classification, authorization outcome and whether it returned file data. These are proposed fields, unavailable in the four captures.
+
+| Correlated evidence | Analyst decision |
+| --- | --- |
+| Approved image, access allowed, valid image returned | Consistent with normal delivery, including small thumbnails. |
+| Access denied before the file read, no file content returned | Record the denial. Check related events before escalating. |
+| A resource outside the approved image collection was read and its contents returned | Escalate for disclosure review and determine the scope of affected resources. |
+| Only a status code, content type and byte count are available | Keep the outcome unconfirmed until application evidence is available. |
+
+## References
+
+- [PortSwigger · Preventing path traversal](https://portswigger.net/web-security/file-path-traversal#how-to-prevent-a-path-traversal-attack)
+- [MITRE · CWE-22](https://cwe.mitre.org/data/definitions/22.html)
