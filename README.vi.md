@@ -8,6 +8,12 @@ Các báo cáo tổng hợp bằng chứng HTTP từ các bài thực hành củ
 
 ## Báo cáo Path Traversal
 
+### PT-03 · Lộ thông tin tài khoản Linux dù ứng dụng đã lọc tên tệp
+
+Báo cáo đối chiếu ảnh sản phẩm trong trình duyệt với bốn phản hồi HTTP, qua đó xác nhận lộ thông tin tài khoản Linux dù ứng dụng đã lọc tên tệp.
+
+[Báo cáo kỹ thuật](labs/path-traversal/03-non-recursive-filter/README.vi.md) · [Tóm tắt](labs/path-traversal/03-non-recursive-filter/summary.vi.md) · [Xem ảnh 6](labs/path-traversal/03-non-recursive-filter/evidence/PT-03-06-response.png)
+
 ### PT-02 · Lộ thông tin tài khoản Linux qua chức năng tải ảnh sản phẩm
 
 Chức năng tải ảnh sản phẩm đã trả về dữ liệu tài khoản Linux. Báo cáo phân tích dấu hiệu lộ dữ liệu trong body phản hồi và lý do mã HTTP 400 chưa đủ để kết luận ứng dụng đã chặn truy cập.
@@ -22,7 +28,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Mục lục gồm 32 chủ đề trong kế hoạch học tập. Thư mục Path Traversal hiện có hai báo cáo. Các thư mục khác có câu hỏi định hướng phân tích.
+Mục lục gồm 32 chủ đề trong kế hoạch học tập. Thư mục Path Traversal hiện có ba báo cáo. Các thư mục khác có câu hỏi định hướng phân tích.
 
 ### Phía máy chủ (14)
 

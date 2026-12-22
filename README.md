@@ -8,6 +8,12 @@ These reports analyze HTTP evidence from PortSwigger training labs, assess impac
 
 ## Path Traversal reports
 
+### PT-03 · File path traversal, traversal sequences stripped non-recursively
+
+The report links the browser’s product image reference to four HTTP responses and documents a Linux account data disclosure despite non-recursive filtering.
+
+[Technical report](labs/path-traversal/03-non-recursive-filter/README.md) · [Executive summary](labs/path-traversal/03-non-recursive-filter/README.en.md) · [View capture 6](labs/path-traversal/03-non-recursive-filter/evidence/PT-03-06-response.png)
+
 ### PT-02 · File path traversal, traversal sequences blocked with absolute path bypass
 
 The product image service exposed Linux account records. The report examines the evidence in the response body and explains why an HTTP 400 error alone cannot establish that the service denied access.
@@ -22,7 +28,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The Path Traversal folder contains two reports. The remaining topic folders contain review questions.
+The study plan covers 32 topics. The Path Traversal folder contains three reports. The remaining topic folders contain review questions.
 
 ### Server-side (14)
 
