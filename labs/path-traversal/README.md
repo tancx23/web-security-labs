@@ -34,3 +34,14 @@ Trong bài lab Path Traversal của PortSwigger, chức năng tải ảnh sản 
 The report links the browser’s product image reference to four HTTP responses and documents a Linux account data disclosure despite non-recursive filtering.
 
 Báo cáo đối chiếu ảnh sản phẩm trong trình duyệt với bốn phản hồi HTTP, qua đó xác nhận lộ thông tin tài khoản Linux dù ứng dụng đã lọc tên tệp.
+
+## PT-04 · File path traversal, traversal sequences stripped with superfluous URL-decode
+
+| Language | Report | Summary | Evidence |
+| --- | --- | --- | --- |
+| English | [Full report](04-superfluous-url-decode/README.md) | [Executive summary](04-superfluous-url-decode/README.en.md) | [Capture 7](04-superfluous-url-decode/evidence/PT-04-07-response.png) |
+| Tiếng Việt | [Báo cáo kỹ thuật](04-superfluous-url-decode/README.vi.md) | [Bản tóm tắt](04-superfluous-url-decode/summary.vi.md) | [Ảnh 7](04-superfluous-url-decode/evidence/PT-04-07-response.png) |
+
+Two responses shared the same status and media type. Their bodies revealed a product image in one case and Linux account records in the other. The report examines how to verify what reached the client.
+
+Hai phản hồi có cùng mã HTTP và kiểu nội dung. Một phản hồi chứa ảnh sản phẩm, phản hồi còn lại chứa dữ liệu tài khoản Linux. Báo cáo phân tích cách xác minh dữ liệu đã đến phía người dùng.

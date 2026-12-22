@@ -8,6 +8,12 @@ These reports analyze HTTP evidence from PortSwigger training labs, assess impac
 
 ## Path Traversal reports
 
+### PT-04 · File path traversal, traversal sequences stripped with superfluous URL-decode
+
+Two responses shared the same status and media type. Their bodies revealed a product image in one case and Linux account records in the other. The report examines how to verify what reached the client.
+
+[Technical report](labs/path-traversal/04-superfluous-url-decode/README.md) · [Executive summary](labs/path-traversal/04-superfluous-url-decode/README.en.md) · [View capture 7](labs/path-traversal/04-superfluous-url-decode/evidence/PT-04-07-response.png)
+
 ### PT-03 · File path traversal, traversal sequences stripped non-recursively
 
 The report links the browser’s product image reference to four HTTP responses and documents a Linux account data disclosure despite non-recursive filtering.
@@ -28,7 +34,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The Path Traversal folder contains three reports. The remaining topic folders contain review questions.
+The study plan covers 32 topics. The Path Traversal folder contains four reports. The remaining topic folders contain review questions.
 
 ### Server-side (14)
 

@@ -8,6 +8,12 @@ Các báo cáo tổng hợp bằng chứng HTTP từ các bài thực hành củ
 
 ## Báo cáo Path Traversal
 
+### PT-04 · Lộ dữ liệu tài khoản Linux qua chức năng tải ảnh sản phẩm
+
+Hai phản hồi có cùng mã HTTP và kiểu nội dung. Một phản hồi chứa ảnh sản phẩm, phản hồi còn lại chứa dữ liệu tài khoản Linux. Báo cáo phân tích cách xác minh dữ liệu đã đến phía người dùng.
+
+[Báo cáo kỹ thuật](labs/path-traversal/04-superfluous-url-decode/README.vi.md) · [Tóm tắt](labs/path-traversal/04-superfluous-url-decode/summary.vi.md) · [Xem ảnh 7](labs/path-traversal/04-superfluous-url-decode/evidence/PT-04-07-response.png)
+
 ### PT-03 · Lộ thông tin tài khoản Linux dù ứng dụng đã lọc tên tệp
 
 Báo cáo đối chiếu ảnh sản phẩm trong trình duyệt với bốn phản hồi HTTP, qua đó xác nhận lộ thông tin tài khoản Linux dù ứng dụng đã lọc tên tệp.
@@ -28,7 +34,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Mục lục gồm 32 chủ đề trong kế hoạch học tập. Thư mục Path Traversal hiện có ba báo cáo. Các thư mục khác có câu hỏi định hướng phân tích.
+Mục lục gồm 32 chủ đề trong kế hoạch học tập. Thư mục Path Traversal hiện có bốn báo cáo. Các thư mục khác có câu hỏi định hướng phân tích.
 
 ### Phía máy chủ (14)
 
