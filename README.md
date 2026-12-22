@@ -4,25 +4,25 @@
 
 **[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · SOC
 
-I analyze HTTP evidence from PortSwigger training labs, assess the impact and propose fixes. Each report explains what a SOC analyst would need to verify a similar incident.
+These reports analyze HTTP evidence from PortSwigger training labs, assess impact and recommend fixes. Each report also identifies the data a SOC analyst would need to verify a similar incident.
 
 ## Path Traversal reports
 
 ### PT-02 · File path traversal, traversal sequences blocked with absolute path bypass
 
-I compared a file error and a confirmed disclosure with a product image from an earlier run. The case explains why a SOC analyst needs the application’s access decision to interpret a file error.
+The product image service exposed Linux account records. The report examines the evidence in the response body and explains why an HTTP 400 error alone cannot establish that the service denied access.
 
 [Technical report](labs/path-traversal/02-absolute-path-bypass/README.md) · [Executive summary](labs/path-traversal/02-absolute-path-bypass/README.en.md) · [View capture 3](labs/path-traversal/02-absolute-path-bypass/evidence/PT-02-03-response.png)
 
 ### PT-01 · File path traversal, simple case
 
-I compared four responses in Burp Suite. Two returned `200 OK` and `image/jpeg`. One contained a product image. The other disclosed Linux account records.
+Two of the four responses captured in Burp Suite shared the same `200 OK` status and `image/jpeg` media type. One contained a product image. The other disclosed Linux account records.
 
 [Technical report](labs/path-traversal/01-simple-case/README.md) · [Executive summary](labs/path-traversal/01-simple-case/README.en.md) · [View capture 4](labs/path-traversal/01-simple-case/evidence/PT-01-04-response.png)
 
 ## Topic index
 
-These 32 topics organize my study plan. The Path Traversal folder contains two reports. The remaining topic folders contain review questions.
+The study plan covers 32 topics. The Path Traversal folder contains two reports. The remaining topic folders contain review questions.
 
 ### Server-side (14)
 

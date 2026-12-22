@@ -6,7 +6,7 @@
 
 ## Tóm tắt
 
-Dịch vụ tải ảnh trong bài thực hành PortSwigger đã trả về các bản ghi tài khoản Linux. Một phản hồi báo lỗi tệp. Phản hồi còn lại làm lộ dữ liệu dù có cùng mã HTTP và kiểu nội dung với ảnh sản phẩm hợp lệ từ lần thực hành trước. Tôi xác nhận sự cố dựa vào phần thân phản hồi.
+Trong bài lab **Path Traversal** của PortSwigger, chức năng tải ảnh sản phẩm đã làm lộ nội dung tệp `/etc/passwd` trên máy chủ Linux. Phản hồi có cùng mã `200 OK` và kiểu `image/jpeg` như khi tải ảnh hợp lệ, nhưng body phản hồi chứa các bản ghi tài khoản hệ thống.
 
 **Tác động.** Thông tin bị lộ gồm tên tài khoản, mã định danh, thư mục cá nhân và shell đăng nhập. Chưa có bằng chứng lộ mật khẩu, chỉnh sửa tệp hoặc thực thi lệnh.
 

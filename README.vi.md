@@ -4,19 +4,19 @@
 
 **[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · SOC
 
-Tôi phân tích bằng chứng HTTP từ các bài thực hành của PortSwigger, đánh giá tác động và đề xuất cách khắc phục. Mỗi báo cáo có phần riêng về những dữ liệu SOC cần để xác minh sự cố.
+Các báo cáo tổng hợp bằng chứng HTTP từ các bài thực hành của PortSwigger, phân tích tác động và đề xuất cách khắc phục. Mỗi báo cáo cũng nêu rõ dữ liệu SOC cần để xác minh sự cố.
 
 ## Báo cáo Path Traversal
 
 ### PT-02 · Lộ thông tin tài khoản Linux qua chức năng tải ảnh sản phẩm
 
-Tôi đối chiếu hai phản hồi mới với ảnh sản phẩm từ lần thực hành trước. Báo cáo giải thích vì sao SOC cần kiểm tra quyết định cấp quyền của ứng dụng khi gặp lỗi tệp.
+Chức năng tải ảnh sản phẩm đã trả về dữ liệu tài khoản Linux. Báo cáo phân tích dấu hiệu lộ dữ liệu trong body phản hồi và lý do mã HTTP 400 chưa đủ để kết luận ứng dụng đã chặn truy cập.
 
 [Báo cáo kỹ thuật](labs/path-traversal/02-absolute-path-bypass/README.vi.md) · [Tóm tắt](labs/path-traversal/02-absolute-path-bypass/summary.vi.md) · [Xem ảnh 3](labs/path-traversal/02-absolute-path-bypass/evidence/PT-02-03-response.png)
 
 ### PT-01 · Lỗi Path Traversal trong chức năng tải ảnh sản phẩm
 
-Tôi đối chiếu bốn phản hồi trong Burp Suite. Hai phản hồi đều có mã `200 OK` và kiểu `image/jpeg`. Một phản hồi chứa ảnh sản phẩm, phản hồi còn lại chứa dữ liệu tài khoản Linux.
+Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng có mã `200 OK` và kiểu `image/jpeg`. Một phản hồi chứa ảnh sản phẩm, phản hồi còn lại chứa dữ liệu tài khoản Linux.
 
 [Báo cáo kỹ thuật](labs/path-traversal/01-simple-case/README.vi.md) · [Tóm tắt](labs/path-traversal/01-simple-case/summary.vi.md) · [Xem ảnh 4](labs/path-traversal/01-simple-case/evidence/PT-01-04-response.png)
 

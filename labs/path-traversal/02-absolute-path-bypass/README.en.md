@@ -6,7 +6,7 @@
 
 ## Executive summary
 
-A product image service in a PortSwigger training lab returned Linux account records. One response contained a file error. The other disclosed account data under the same status and media type as a legitimate JPEG from an earlier run. The text in the response body confirmed the disclosure.
+In this PortSwigger **Path Traversal** lab, the product image service exposed the contents of `/etc/passwd` on the Linux server. The response shared the same `200 OK` status and `image/jpeg` media type as a valid product image, but its body contained system account records.
 
 **Impact.** The service revealed account names, IDs, home directories and login shells. The evidence does not establish password disclosure, file modification or command execution.
 
