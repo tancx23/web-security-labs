@@ -95,11 +95,11 @@ Thiết lập mức hoạt động bình thường cho từng dịch vụ, chứ
 
 ### Điều tra từng yêu cầu
 
-1. **Khoanh vùng sự kiện.** Xác định thời gian, múi giờ, dịch vụ, phương thức, chức năng và nguồn truy cập. Dùng mã yêu cầu do hệ thống tin cậy tạo để nối các lớp log. Nếu thiếu mã chung, đối chiếu thêm thời gian, nguồn, đường dẫn và tài khoản, đồng thời ghi rõ độ tin cậy thấp hơn.
-2. **Kiểm tra WAF và proxy.** Xem hành động cuối cùng, quy tắc khớp, trạng thái trả về cho client, trạng thái từ máy chủ phía sau và kết quả cache. `ALLOW` chỉ thể hiện quyết định của WAF. Khi cache trả dữ liệu, ứng dụng có thể không ghi nhận yêu cầu mới.
-3. **Xác minh tại ứng dụng.** Đối chiếu quyền của tài khoản với tài nguyên thực tế sau khi xử lý đường dẫn. Kiểm tra quyết định cấp quyền và kết quả đọc tệp. Khi cần, dùng log kiểm toán hệ điều hành để xác nhận tiến trình và tệp liên quan. Sự kiện mở tệp riêng lẻ chưa chứng minh dữ liệu đã được truyền.
-4. **Xác minh dữ liệu trả ra.** Đối chiếu nguồn tạo body phản hồi với tài nguyên đã đọc, số byte body thực gửi và trạng thái kết nối. Một trang lỗi cũng có thể có body. Nếu kết nối bị ngắt, cần đánh giá khả năng lộ một phần dữ liệu.
-5. **Xác định phạm vi.** Rà soát các yêu cầu liên quan theo nguồn, tài khoản, dịch vụ và tài nguyên. Ghi nhận thời điểm đầu và cuối, số yêu cầu riêng biệt, tài nguyên bị ảnh hưởng và phần bằng chứng còn thiếu.
+1. **Khoanh vùng sự kiện:** Xác định thời gian, múi giờ, dịch vụ, phương thức, chức năng và nguồn truy cập. Dùng mã yêu cầu do hệ thống tin cậy tạo để nối các lớp log. Nếu thiếu mã chung, đối chiếu thêm thời gian, nguồn, đường dẫn và tài khoản, đồng thời ghi rõ độ tin cậy thấp hơn.
+2. **Kiểm tra WAF và proxy:** Xem hành động cuối cùng, quy tắc khớp, trạng thái trả về cho client, trạng thái từ máy chủ phía sau và kết quả cache. `ALLOW` chỉ thể hiện quyết định của WAF. Khi cache trả dữ liệu, ứng dụng có thể không ghi nhận yêu cầu mới.
+3. **Xác minh tại ứng dụng:** Đối chiếu quyền của tài khoản với tài nguyên thực tế sau khi xử lý đường dẫn. Kiểm tra quyết định cấp quyền và kết quả đọc tệp. Khi cần, dùng log kiểm toán hệ điều hành để xác nhận tiến trình và tệp liên quan. Sự kiện mở tệp riêng lẻ chưa chứng minh dữ liệu đã được truyền.
+4. **Xác minh dữ liệu trả ra:** Đối chiếu nguồn tạo body phản hồi với tài nguyên đã đọc, số byte body thực gửi và trạng thái kết nối. Một trang lỗi cũng có thể có body. Nếu kết nối bị ngắt, cần đánh giá khả năng lộ một phần dữ liệu.
+5. **Xác định phạm vi:** Rà soát các yêu cầu liên quan theo nguồn, tài khoản, dịch vụ và tài nguyên. Ghi nhận thời điểm đầu và cuối, số yêu cầu riêng biệt, tài nguyên bị ảnh hưởng và phần bằng chứng còn thiếu.
 
 ### Tiêu chí kết luận
 
