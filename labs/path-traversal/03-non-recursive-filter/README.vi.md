@@ -80,16 +80,87 @@ Dữ liệu bị lộ gồm tên tài khoản, mã định danh, thư mục cá 
 
 ## Phân tích SOC
 
-Nếu chỉ dựa vào mã HTTP và kiểu nội dung, hai sự kiện ở ảnh 3 và 6 sẽ trông giống nhau. Chênh lệch kích thước giúp chọn sự kiện cần xem xét, nhưng ảnh hợp lệ cũng có thể rất nhỏ. **Không nên dùng riêng mốc 2.316 byte làm điều kiện cảnh báo.**
+**Mục tiêu điều tra** là xác định yêu cầu có bất thường hay không, dịch vụ có đọc tài nguyên ngoài phạm vi được phép hay không và dữ liệu có được trả cho bên yêu cầu hay không. Mỗi kết luận cần bằng chứng riêng.
 
-Để xác định phạm vi ảnh hưởng, SOC có thể đối chiếu access log và log ứng dụng theo `request_id`. Các tình huống sau là đề xuất giám sát, chưa được kiểm chứng bằng log máy chủ của lab.
+### Phát hiện lưu lượng bất thường
 
-| Dữ liệu đối chiếu | Hướng xử lý |
+Thiết lập mức hoạt động bình thường cho từng dịch vụ, chức năng tải tệp và nhóm người dùng. So sánh với các khung giờ tương đương để tránh nhầm lưu lượng tăng theo lịch với hành vi bất thường.
+
+| Dấu hiệu | Cách đánh giá |
 | --- | --- |
-| HTTP 400 và thông báo lỗi chung | Kiểm tra lý do trong log ứng dụng trước khi kết luận truy cập đã bị chặn. |
-| HTTP 200, ứng dụng ghi nhận tài nguyên thuộc danh mục ảnh | Đối chiếu với mã ảnh và kết quả trả dữ liệu để xác nhận hoạt động bình thường. |
-| Dịch vụ đọc tệp ngoài phạm vi và trả dữ liệu cho bên yêu cầu | Chuyển cấp điều tra lộ dữ liệu. Xác định thời gian, tài nguyên liên quan và số phản hồi bị ảnh hưởng. |
+| Tham số tệp không phù hợp với định dạng mà ứng dụng cho phép | Đối chiếu cảnh báo WAF với kết quả kiểm tra đầu vào và phạm vi tài nguyên do ứng dụng ghi nhận. Ưu tiên sự kiện liên quan đến tài nguyên ngoài phạm vi, kể cả khi chỉ xảy ra một lần. |
+| Một nguồn hoặc tài khoản yêu cầu nhiều tài nguyên khác nhau trong thời gian ngắn | So sánh số yêu cầu, số tài nguyên khác nhau và tỷ lệ lỗi với mức bình thường của cùng chức năng. Kiểm tra tác vụ đồng bộ, trình tải hàng loạt và địa chỉ IP dùng chung. |
+| Nhiều yêu cầu bị từ chối, sau đó xuất hiện phản hồi thành công | Dựng lại trình tự theo thời gian, tài khoản và dịch vụ. Kiểm tra tài nguyên ở lần sau có liên quan đến các lần trước hay chỉ là một yêu cầu hợp lệ khác. |
+| Phản hồi khác thường về dung lượng, loại tài nguyên hoặc trạng thái truyền | So sánh với các phản hồi hợp lệ cùng nhóm. Kiểm tra bộ nhớ đệm, nén và tải từng phần trước khi đánh giá mức độ nghi vấn. |
 
-Log ứng dụng nên ghi loại tài nguyên, quyết định cấp quyền, kết quả đọc tệp và số byte đã gửi. Cần loại bỏ cookie phiên và nội dung tệp khỏi log giám sát.
+### Điều tra từng yêu cầu
+
+1. **Khoanh vùng sự kiện.** Xác định thời gian, múi giờ, dịch vụ, phương thức, chức năng và nguồn truy cập. Dùng mã yêu cầu do hệ thống tin cậy tạo để nối các lớp log. Nếu thiếu mã chung, đối chiếu thêm thời gian, nguồn, đường dẫn và tài khoản, đồng thời ghi rõ độ tin cậy thấp hơn.
+2. **Kiểm tra WAF và proxy.** Xem hành động cuối cùng, quy tắc khớp, trạng thái trả về cho client, trạng thái từ máy chủ phía sau và kết quả cache. `ALLOW` chỉ thể hiện quyết định của WAF. Khi cache trả dữ liệu, ứng dụng có thể không ghi nhận yêu cầu mới.
+3. **Xác minh tại ứng dụng.** Đối chiếu quyền của tài khoản với tài nguyên thực tế sau khi xử lý đường dẫn. Kiểm tra quyết định cấp quyền và kết quả đọc tệp. Khi cần, dùng log kiểm toán hệ điều hành để xác nhận tiến trình và tệp liên quan. Sự kiện mở tệp riêng lẻ chưa chứng minh dữ liệu đã được truyền.
+4. **Xác minh dữ liệu trả ra.** Đối chiếu nguồn tạo body phản hồi với tài nguyên đã đọc, số byte body thực gửi và trạng thái kết nối. Một trang lỗi cũng có thể có body. Nếu kết nối bị ngắt, cần đánh giá khả năng lộ một phần dữ liệu.
+5. **Xác định phạm vi.** Rà soát các yêu cầu liên quan theo nguồn, tài khoản, dịch vụ và tài nguyên. Ghi nhận thời điểm đầu và cuối, số yêu cầu riêng biệt, tài nguyên bị ảnh hưởng và phần bằng chứng còn thiếu.
+
+### Tiêu chí kết luận
+
+| Bằng chứng | Kết luận và xử lý |
+| --- | --- |
+| WAF xác nhận chặn và không chuyển tiếp, hoặc ứng dụng từ chối trước khi đọc và không trả dữ liệu ngoài phạm vi | **Đã ngăn chặn** yêu cầu đang xét. Kiểm tra riêng các yêu cầu liên quan. |
+| Dịch vụ ghi nhận không tìm thấy tệp hoặc đọc thất bại và không trả dữ liệu ngoài phạm vi từ nguồn khác | **Không truy xuất được dữ liệu** trong yêu cầu đó. Chưa đủ cơ sở để kết luận cơ chế bảo vệ đã chặn. |
+| Chỉ có mã HTTP, quyết định cho phép của WAF, số byte hoặc thiếu log ở lớp liên quan | **Chưa đủ bằng chứng.** Bổ sung log ứng dụng, proxy hoặc cache. |
+| Log xác nhận đã đọc tài nguyên ngoài quyền nhưng chưa xác định được dữ liệu trả ra | **Đã đọc trái phép, chưa xác nhận lộ dữ liệu ra ngoài.** Chuyển cấp điều tra và kiểm tra luồng phản hồi. |
+| Bằng chứng phản hồi hoặc log liên kết xác nhận nội dung ngoài quyền đã được gửi tới client | **Xác nhận lộ dữ liệu.** Xác định phạm vi truyền toàn bộ hoặc một phần, bảo toàn bằng chứng và kích hoạt quy trình ứng cứu. |
+
+Lưu mã yêu cầu, định danh tài nguyên đã giảm thiểu thông tin nhạy cảm và kết quả xử lý. Không ghi cookie phiên, token hoặc toàn bộ nội dung tệp vào log giám sát thông thường.
+
+<details>
+<summary>Splunk SPL · Phát hiện bất thường và tra cứu theo mã yêu cầu</summary>
+
+Các truy vấn minh họa dùng tên index và trường đã chuẩn hóa. Cần ánh xạ theo nguồn log thực tế trước khi áp dụng. Các trường đánh giá phạm vi và kiểm tra đầu vào phải đến từ ứng dụng hoặc bước bổ sung dữ liệu đáng tin cậy.
+
+**1. Tìm nhóm yêu cầu cần rà soát**
+
+Ví dụ giả định mỗi sự kiện access log tương ứng với một yêu cầu. Truy vấn giữ lại cả trường hợp đơn lẻ ngoài phạm vi và nhóm có nhiều lần kiểm tra đầu vào thất bại. Cửa sổ 5 phút và ngưỡng 3 lần chỉ là ví dụ cấu hình, cần hiệu chỉnh theo từng dịch vụ.
+
+```spl
+index=web_access service_type="file_delivery"
+| bin _time span=5m
+| eval invalid=if(validation_result="invalid",1,0),
+       outside=if(resource_scope="outside",1,0),
+       failed=if(status>=400 AND status<500,1,0)
+| stats count AS requests sum(invalid) AS invalid_requests
+        sum(outside) AS outside_requests sum(failed) AS errors_4xx
+        dc(resource_id) AS resources values(request_id) AS request_ids
+        BY _time src service route
+| where outside_requests>0 OR invalid_requests>=3
+| sort 0 - outside_requests - invalid_requests
+```
+
+Nếu log không có `resource_scope` hoặc `validation_result`, truy vấn có thể bỏ sót sự kiện. Cần kiểm tra độ phủ của hai trường trước khi sử dụng. Danh sách `request_ids` chứa cả các yêu cầu hợp lệ trong cùng nhóm.
+
+**2. Đối chiếu một yêu cầu qua các lớp log**
+
+Chọn khoảng thời gian liên quan trên Splunk, thay `SERVICE_ID` và `REQUEST_ID` bằng giá trị cần điều tra. Truy vấn giả định các lớp dùng chung mã yêu cầu. Nếu mỗi lớp cấp mã riêng, cần bảng ánh xạ hoặc mã truy vết chung.
+
+```spl
+(index=waf OR index=web_access OR index=app_audit)
+service="SERVICE_ID" request_id="REQUEST_ID"
+| sort 0 _time
+| table _time index service request_id src route waf_action rule_id
+        status upstream_status cache_status resource_id resource_scope
+        access_decision read_result response_source body_bytes_sent
+        transfer_state
+```
+
+Đọc các sự kiện theo thời gian và áp dụng bảng tiêu chí kết luận. Trường trống thể hiện thiếu dữ liệu trong sự kiện đó. Kiểm tra các lớp log khác trước khi kết luận.
+
+</details>
+
+### Tài liệu phòng ngừa và giám sát
+
+- [Microsoft Learn · Kiểm soát đường dẫn tệp từ dữ liệu đầu vào](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca3003#how-to-fix-violations)
+- [AWS WAF · Ý nghĩa các trường log và hành động cuối cùng](https://docs.aws.amazon.com/waf/latest/developerguide/logging-fields.html)
+- [Apache HTTP Server · Trạng thái kết nối và số byte truyền](https://httpd.apache.org/docs/2.4/mod/mod_log_config.html#formats)
+- [Splunk · Tổng hợp sự kiện bằng stats](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/9.4/search-commands/stats)
 
 [Trở về danh mục Path Traversal](../README.md) · [Tóm tắt báo cáo](summary.vi.md)
