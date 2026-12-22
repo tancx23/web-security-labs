@@ -6,7 +6,13 @@
 
 Tôi phân tích bằng chứng HTTP từ các bài thực hành của PortSwigger, đánh giá tác động và đề xuất cách khắc phục. Mỗi báo cáo có phần riêng về những dữ liệu SOC cần để xác minh sự cố.
 
-## Báo cáo nổi bật
+## Báo cáo Path Traversal
+
+### PT-02 · Lộ thông tin tài khoản Linux qua chức năng tải ảnh sản phẩm
+
+Tôi đối chiếu hai phản hồi mới với ảnh sản phẩm từ lần thực hành trước. Báo cáo giải thích vì sao SOC cần kiểm tra quyết định cấp quyền của ứng dụng khi gặp lỗi tệp.
+
+[Báo cáo kỹ thuật](labs/path-traversal/02-absolute-path-bypass/README.vi.md) · [Tóm tắt](labs/path-traversal/02-absolute-path-bypass/summary.vi.md) · [Xem ảnh 3](labs/path-traversal/02-absolute-path-bypass/evidence/PT-02-03-response.png)
 
 ### PT-01 · Lỗi Path Traversal trong chức năng tải ảnh sản phẩm
 
@@ -16,7 +22,7 @@ Tôi đối chiếu bốn phản hồi trong Burp Suite. Hai phản hồi đều
 
 ## Danh mục chủ đề
 
-Mục lục gồm 32 chủ đề trong kế hoạch học tập. PT-01 là báo cáo đầu tiên. Các thư mục khác có câu hỏi định hướng phân tích.
+Mục lục gồm 32 chủ đề trong kế hoạch học tập. Thư mục Path Traversal hiện có hai báo cáo. Các thư mục khác có câu hỏi định hướng phân tích.
 
 ### Phía máy chủ (14)
 
