@@ -8,6 +8,12 @@ These reports analyze HTTP evidence from PortSwigger training labs, assess impac
 
 ## Path Traversal reports
 
+### PT-05 · File path traversal, validation of start of path
+
+The service checked the path prefix and still exposed Linux account data. The report compares two responses and explains how to verify which file the service opened.
+
+[Technical report](labs/path-traversal/05-validation-of-start-of-path/README.md) · [Executive summary](labs/path-traversal/05-validation-of-start-of-path/README.en.md) · [View capture 2](labs/path-traversal/05-validation-of-start-of-path/evidence/PT-05-02-response.png)
+
 ### PT-04 · File path traversal, traversal sequences stripped with superfluous URL-decode
 
 Two responses shared the same status and media type. Their bodies revealed a product image in one case and Linux account records in the other. The report examines how to verify what reached the client.
@@ -34,7 +40,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The Path Traversal folder contains four reports. The remaining topic folders contain review questions.
+The study plan covers 32 topics. The Path Traversal folder contains five reports. The remaining topic folders contain review questions.
 
 ### Server-side (14)
 

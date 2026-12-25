@@ -45,3 +45,14 @@ Báo cáo đối chiếu ảnh sản phẩm trong trình duyệt với bốn ph�
 Two responses shared the same status and media type. Their bodies revealed a product image in one case and Linux account records in the other. The report examines how to verify what reached the client.
 
 Hai phản hồi có cùng mã HTTP và kiểu nội dung. Một phản hồi chứa ảnh sản phẩm, phản hồi còn lại chứa dữ liệu tài khoản Linux. Báo cáo phân tích cách xác minh dữ liệu đã đến phía người dùng.
+
+## PT-05 · File path traversal, validation of start of path
+
+| Language | Report | Summary | Evidence |
+| --- | --- | --- | --- |
+| English | [Full report](05-validation-of-start-of-path/README.md) | [Executive summary](05-validation-of-start-of-path/README.en.md) | [Capture 2](05-validation-of-start-of-path/evidence/PT-05-02-response.png) |
+| Tiếng Việt | [Báo cáo kỹ thuật](05-validation-of-start-of-path/README.vi.md) | [Bản tóm tắt](05-validation-of-start-of-path/summary.vi.md) | [Ảnh 2](05-validation-of-start-of-path/evidence/PT-05-02-response.png) |
+
+The service checked the path prefix and still exposed Linux account data. The report compares two responses and explains how to verify which file the service opened.
+
+Ứng dụng kiểm tra phần đầu đường dẫn nhưng vẫn trả về dữ liệu tài khoản Linux. Báo cáo đối chiếu hai phản hồi và nêu cách xác minh tệp thực tế được mở.
