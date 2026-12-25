@@ -56,3 +56,14 @@ Hai phản hồi có cùng mã HTTP và kiểu nội dung. Một phản hồi ch
 The service checked the path prefix and still exposed Linux account data. The report compares two responses and explains how to verify which file the service opened.
 
 Ứng dụng kiểm tra phần đầu đường dẫn nhưng vẫn trả về dữ liệu tài khoản Linux. Báo cáo đối chiếu hai phản hồi và nêu cách xác minh tệp thực tế được mở.
+
+## PT-06 · File path traversal, validation of file extension with null byte bypass
+
+| Language | Report | Summary | Evidence |
+| --- | --- | --- | --- |
+| English | [Full report](06-file-extension-null-byte-bypass/README.md) | [Executive summary](06-file-extension-null-byte-bypass/README.en.md) | [Capture 3](06-file-extension-null-byte-bypass/evidence/PT-06-03-response.png) |
+| Tiếng Việt | [Báo cáo kỹ thuật](06-file-extension-null-byte-bypass/README.vi.md) | [Bản tóm tắt](06-file-extension-null-byte-bypass/summary.vi.md) | [Ảnh 3](06-file-extension-null-byte-bypass/evidence/PT-06-03-response.png) |
+
+Three responses show the limits of extension checks. The report compares a JPEG, an error message and a response containing Linux account records.
+
+Báo cáo đối chiếu ảnh JPEG, thông báo lỗi và dữ liệu tài khoản Linux để đánh giá hiệu quả của việc kiểm tra đuôi tệp.

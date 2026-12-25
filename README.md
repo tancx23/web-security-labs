@@ -8,6 +8,12 @@ These reports analyze HTTP evidence from PortSwigger training labs, assess impac
 
 ## Path Traversal reports
 
+### PT-06 · File path traversal, validation of file extension with null byte bypass
+
+Three responses show the limits of extension checks. The report compares a JPEG, an error message and a response containing Linux account records.
+
+[Technical report](labs/path-traversal/06-file-extension-null-byte-bypass/README.md) · [Executive summary](labs/path-traversal/06-file-extension-null-byte-bypass/README.en.md) · [View capture 3](labs/path-traversal/06-file-extension-null-byte-bypass/evidence/PT-06-03-response.png)
+
 ### PT-05 · File path traversal, validation of start of path
 
 The service checked the path prefix and still exposed Linux account data. The report compares two responses and explains how to verify which file the service opened.
@@ -40,7 +46,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The Path Traversal folder contains five reports. The remaining topic folders contain review questions.
+The study plan covers 32 topics. The Path Traversal folder contains six reports. The remaining topic folders contain review questions.
 
 ### Server-side (14)
 

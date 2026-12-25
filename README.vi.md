@@ -8,6 +8,12 @@ Các báo cáo tổng hợp bằng chứng HTTP từ các bài thực hành củ
 
 ## Báo cáo Path Traversal
 
+### PT-06 · Lộ dữ liệu tài khoản Linux dù ứng dụng kiểm tra đuôi tệp ảnh
+
+Báo cáo đối chiếu ảnh JPEG, thông báo lỗi và dữ liệu tài khoản Linux để đánh giá hiệu quả của việc kiểm tra đuôi tệp.
+
+[Báo cáo kỹ thuật](labs/path-traversal/06-file-extension-null-byte-bypass/README.vi.md) · [Tóm tắt](labs/path-traversal/06-file-extension-null-byte-bypass/summary.vi.md) · [Xem ảnh 3](labs/path-traversal/06-file-extension-null-byte-bypass/evidence/PT-06-03-response.png)
+
 ### PT-05 · Lộ dữ liệu tài khoản Linux khi ứng dụng chỉ kiểm tra phần đầu đường dẫn
 
 Ứng dụng kiểm tra phần đầu đường dẫn nhưng vẫn trả về dữ liệu tài khoản Linux. Báo cáo đối chiếu hai phản hồi và nêu cách xác minh tệp thực tế được mở.
@@ -40,7 +46,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Mục lục gồm 32 chủ đề trong kế hoạch học tập. Thư mục Path Traversal hiện có năm báo cáo. Các thư mục khác có câu hỏi định hướng phân tích.
+Mục lục gồm 32 chủ đề trong kế hoạch học tập. Thư mục Path Traversal hiện có sáu báo cáo. Các thư mục khác có câu hỏi định hướng phân tích.
 
 ### Phía máy chủ (14)
 
