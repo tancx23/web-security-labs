@@ -1,0 +1,14 @@
+index=app_audit app="app.example.com" earliest=-15m latest=now
+(operation="user.list" OR operation="user.delete") outcome="success"
+| eval op=lower(trim(operation)), authn=lower(trim(coalesce(authn_state,"unknown"))), decision=lower(trim(coalesce(authz_decision,"unknown")))
+| eval entitlement=lower(trim(coalesce(permission_at_event,"unknown"))), principal=trim(coalesce(actor_id,"-")), target=trim(coalesce(target_user,"-"))
+| eval finding=case(
+    decision="deny","DENY_WITH_SUCCESS",
+    authn="anonymous","ANONYMOUS_SUCCESS",
+    entitlement="not_granted","OUTSIDE_PERMISSION",
+    decision!="allow" OR authn!="authenticated" OR in(principal,"","-","unknown") OR (op="user.delete" AND in(target,"","-","unknown")),"INCOMPLETE_AUDIT",
+    entitlement!="granted","UNVERIFIED_PERMISSION",
+    true(),"NO_CONFLICT")
+| eval priority=case(in(finding,"INCOMPLETE_AUDIT","UNVERIFIED_PERMISSION"),"Review",finding="NO_CONFLICT","None",op="user.delete","High",true(),"Medium")
+| where finding!="NO_CONFLICT"
+| table _time app request_id src actor_id target_user op outcome authn decision entitlement finding priority

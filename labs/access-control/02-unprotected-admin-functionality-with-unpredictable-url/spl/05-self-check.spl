@@ -1,0 +1,20 @@
+| makeresults count=8
+| streamstats count AS n
+| eval operation=if(n=2 OR n=7,"user.list","user.delete"), outcome=if(n=8,"failure","success")
+| eval actor_id=if(n=2,null(),"sample-actor"), target_user=if(n=4 OR operation="user.list",null(),"sample-target")
+| eval authn_state=if(n=2,"anonymous","authenticated"), authz_decision=case(n=1 OR n=8,"deny",n=7,null(),true(),"allow")
+| eval permission_at_event=case(n=3,"not_granted",n=5,null(),true(),"granted")
+| eval expected=case(n=1,"DENY_WITH_SUCCESS",n=2,"ANONYMOUS_SUCCESS",n=3,"OUTSIDE_PERMISSION",n=4 OR n=7,"INCOMPLETE_AUDIT",n=5,"UNVERIFIED_PERMISSION",n=6,"NO_CONFLICT",n=8,"EXCLUDED")
+| eval op=lower(trim(operation)), authn=lower(trim(coalesce(authn_state,"unknown"))), decision=lower(trim(coalesce(authz_decision,"unknown")))
+| eval entitlement=lower(trim(coalesce(permission_at_event,"unknown"))), principal=trim(coalesce(actor_id,"-")), target=trim(coalesce(target_user,"-"))
+| eval finding=case(
+    decision="deny","DENY_WITH_SUCCESS",
+    authn="anonymous","ANONYMOUS_SUCCESS",
+    entitlement="not_granted","OUTSIDE_PERMISSION",
+    decision!="allow" OR authn!="authenticated" OR in(principal,"","-","unknown") OR (op="user.delete" AND in(target,"","-","unknown")),"INCOMPLETE_AUDIT",
+    entitlement!="granted","UNVERIFIED_PERMISSION",
+    true(),"NO_CONFLICT")
+| eval priority=case(in(finding,"INCOMPLETE_AUDIT","UNVERIFIED_PERMISSION"),"Review",finding="NO_CONFLICT","None",op="user.delete","High",true(),"Medium")
+| eval actual=if(outcome="success",finding,"EXCLUDED")
+| eval result=if(actual=expected,"PASS","FAIL")
+| table n operation outcome expected actual result

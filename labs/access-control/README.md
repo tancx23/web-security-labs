@@ -1,11 +1,21 @@
 # Access control vulnerabilities
 
-[Portfolio](../../README.md) · [Report template](../../templates/report.md)
+PortSwigger Web Security Academy · Web Security Labs
 
-## Review questions
+## AC-02 · Unprotected admin functionality with unpredictable URL
 
-Which roles may perform the action on this resource? Where does the application record the authorization decision?
+**Apprentice** · **Solved** · Broken access control
 
-## Reports
+| Language | Summary | Report | SOC |
+| --- | --- | --- | --- |
+| English | [Overview](02-unprotected-admin-functionality-with-unpredictable-url/README.en.md) | [Findings and evidence](02-unprotected-admin-functionality-with-unpredictable-url/README.md) | [Analysis and SPL](02-unprotected-admin-functionality-with-unpredictable-url/README.md#soc-analysis) |
+| Tiếng Việt | [Tóm tắt](02-unprotected-admin-functionality-with-unpredictable-url/summary.vi.md) | [Phân tích và bằng chứng](02-unprotected-admin-functionality-with-unpredictable-url/README.vi.md) | [Phân tích và SPL](02-unprotected-admin-functionality-with-unpredictable-url/README.vi.md#phân-tích-soc) |
 
-Reports for this topic appear in the file list above.
+## AC-01 · Unprotected admin functionality
+
+**Apprentice** · **Solved** · Broken access control
+
+| Language | Summary | Report | SOC |
+| --- | --- | --- | --- |
+| English | [Overview](01-unprotected-admin-functionality/README.en.md) | [Findings and evidence](01-unprotected-admin-functionality/README.md) | [Analysis and SPL](01-unprotected-admin-functionality/README.md#soc-analysis) |
+| Tiếng Việt | [Tóm tắt](01-unprotected-admin-functionality/summary.vi.md) | [Phân tích và bằng chứng](01-unprotected-admin-functionality/README.vi.md) | [Phân tích và SPL](01-unprotected-admin-functionality/README.vi.md#phân-tích-soc) |

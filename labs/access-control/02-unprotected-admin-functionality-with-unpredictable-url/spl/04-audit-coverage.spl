@@ -1,0 +1,8 @@
+index=app_audit app="app.example.com" earliest=-24h latest=now
+(operation="user.list" OR operation="user.delete") outcome="success"
+| eval has_id=if(in(trim(coalesce(request_id,"-")),"","-","unknown"),0,1)
+| eval has_decision=if(in(lower(trim(authz_decision)),"allow","deny"),1,0)
+| eval has_permission=if(in(lower(trim(permission_at_event)),"granted","not_granted"),1,0)
+| stats count AS events sum(has_id) AS linked sum(has_decision) AS decisions sum(has_permission) AS entitlements BY app operation
+| eval missing_id=events-linked, missing_decision=events-decisions, missing_permission=events-entitlements
+| table app operation events missing_id missing_decision missing_permission

@@ -1,0 +1,16 @@
+| makeresults count=8
+| streamstats count AS n
+| eval app="app.example.com", request_id="sample-" . tostring(n), actor_id=if(n=2 OR n=3,null(),"sample-operator"), target_user=if(n=6,null(),"sample-account")
+| eval operation=if(n=5,"user.list","user.delete"), outcome=if(n=4,"failure","success")
+| eval authz_decision=case(n=1 OR n=4,"deny",n=3 OR n=7,null(),true(),"allow"), authn_state=case(n=2 OR n=5,"anonymous",n=3,null(),true(),"authenticated")
+| search (operation="user.list" OR operation="user.delete") outcome="success"
+| eval op=lower(trim(operation)), decision=lower(trim(coalesce(authz_decision,"unknown"))), identity=lower(trim(coalesce(authn_state,"unknown")))
+| eval principal=trim(coalesce(actor_id,"unknown")), target=trim(coalesce(target_user,"unknown"))
+| eval reason=case(
+    decision="deny" OR decision="denied", "DENY_WITH_SUCCESS",
+    identity="anonymous" OR identity="unauthenticated", "ANONYMOUS_SUCCESS",
+    decision!="allow" OR identity!="authenticated" OR in(principal,"","-","unknown") OR (op="user.delete" AND in(target,"","-","unknown")), "INCOMPLETE_AUDIT",
+    true(), "NO_CONFLICT")
+| where reason!="NO_CONFLICT"
+| eval priority=case(reason="INCOMPLETE_AUDIT","Review",op="user.delete","High",true(),"Medium")
+| table _time app request_id src actor_id target_user operation outcome identity decision reason priority

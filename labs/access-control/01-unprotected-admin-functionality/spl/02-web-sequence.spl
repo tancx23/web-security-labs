@@ -1,0 +1,11 @@
+index=web url_domain="app.example.com" earliest=-15m latest=now
+(uri_path="/robots.txt" OR uri_path="/administrator-panel" OR uri_path="/administrator-panel/*")
+| where isnotnull(src) AND src!="" AND src!="-"
+| eval path=mvindex(split(uri_path,"?"),0)
+| eval robots_ts=if(path="/robots.txt" AND tostring(status)="200",_time,null())
+| sort 0 _time
+| streamstats current=f max(robots_ts) AS prior_robots BY src url_domain
+| eval gap_sec=_time-prior_robots
+| where match(path,"^/administrator-panel(/|$)") AND gap_sec>0 AND gap_sec<=300
+| eval robots_time=strftime(prior_robots,"%Y-%m-%d %H:%M:%S %z")
+| table _time robots_time gap_sec src url_domain http_method path status action http_user_agent request_id

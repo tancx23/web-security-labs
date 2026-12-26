@@ -1,0 +1,4 @@
+((index=web url_domain="app.example.com") OR (index=app_audit app="app.example.com") OR (index=authz app="app.example.com"))
+request_id="REPLACE_WITH_REQUEST_ID" earliest=-30m latest=now
+| sort 0 _time
+| table _time index request_id src http_method uri_path status action actor_id target_user operation authn_state authz_decision outcome
