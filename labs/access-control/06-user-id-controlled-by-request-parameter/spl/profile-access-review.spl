@@ -1,0 +1,5 @@
+index=app_audit action="profile_read" result="success" actor_id=* owner_id=*
+| eval actor=trim(tostring(actor_id)), owner=trim(tostring(owner_id))
+| where len(actor)>0 AND len(owner)>0 AND actor!="-" AND owner!="-" AND actor!=owner
+| table _time request_id actor owner authz_decision delegated_access api_key_in_response src_ip
+| sort 0 - _time

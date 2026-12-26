@@ -8,6 +8,12 @@ Các báo cáo tổng hợp bằng chứng HTTP từ các bài thực hành củ
 
 ## Báo cáo Access Control
 
+### AC-06 · Lỗi IDOR làm lộ API key của người dùng khác
+
+Cùng một phiên đăng nhập nhận được dữ liệu của hai hồ sơ khác nhau. Kết quả đối chiếu xác nhận API key của người dùng khác đã bị lộ. Chưa có bằng chứng về việc sử dụng khóa.
+
+[Báo cáo kỹ thuật](labs/access-control/06-user-id-controlled-by-request-parameter/README.vi.md) · [Tóm tắt](labs/access-control/06-user-id-controlled-by-request-parameter/summary.vi.md) · [Đối chiếu hồ sơ](labs/access-control/06-user-id-controlled-by-request-parameter/README.vi.md#phân-tích-kỹ-thuật-và-bằng-chứng)
+
 ### AC-05 · Lỗi phân quyền cho phép xem danh sách và xóa tài khoản người dùng
 
 Phiên kiểm thử không có quyền quản trị vẫn xem được hai tên tài khoản và xóa được một tài khoản. Báo cáo đối chiếu danh sách trước và sau khi xóa, đồng thời xác định các nguồn log cần thiết để kiểm tra quyết định phân quyền.
@@ -78,7 +84,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Kế hoạch học tập gồm 32 chủ đề. Hiện có 11 báo cáo, gồm 5 bài Access Control và 6 bài Path Traversal.
+Kế hoạch học tập gồm 32 chủ đề. Hiện có 12 báo cáo, gồm 6 bài Access Control và 6 bài Path Traversal.
 
 ### Phía máy chủ (14)
 

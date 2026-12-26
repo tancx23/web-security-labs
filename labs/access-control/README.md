@@ -2,6 +2,15 @@
 
 PortSwigger Web Security Academy · Web Security Labs
 
+## AC-06 · IDOR exposed another user’s API key
+
+**IDOR** · Horizontal access to another user’s profile
+
+| Language | Summary | Report | SOC |
+| --- | --- | --- | --- |
+| English | [Overview](06-user-id-controlled-by-request-parameter/README.en.md) | [Findings and evidence](06-user-id-controlled-by-request-parameter/README.md) | [Analysis and SPL](06-user-id-controlled-by-request-parameter/README.md#soc-analysis) |
+| Tiếng Việt | [Tóm tắt](06-user-id-controlled-by-request-parameter/summary.vi.md) | [Phân tích và bằng chứng](06-user-id-controlled-by-request-parameter/README.vi.md) | [Phân tích và SPL](06-user-id-controlled-by-request-parameter/README.vi.md#phân-tích-soc) |
+
 ## AC-05 · Broken access control exposed the user list and allowed account deletion
 
 **Broken access control** · Unauthorized listing and deletion of user accounts

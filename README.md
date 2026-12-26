@@ -8,6 +8,12 @@ These reports analyze HTTP evidence from PortSwigger training labs, assess impac
 
 ## Access Control reports
 
+### AC-06 · IDOR exposed another user’s API key
+
+Two responses in the same authenticated session exposed different users’ profiles. The evidence confirms disclosure of another user’s API key. Subsequent use of that key remains unverified.
+
+[Technical report](labs/access-control/06-user-id-controlled-by-request-parameter/README.md) · [Executive summary](labs/access-control/06-user-id-controlled-by-request-parameter/README.en.md) · [Compare profiles](labs/access-control/06-user-id-controlled-by-request-parameter/README.md#technical-analysis-and-evidence)
+
 ### AC-05 · Broken access control exposed the user list and allowed account deletion
 
 A session without administrative privileges viewed two usernames and deleted one account. The report compares the account list before and after deletion and identifies the logs needed to verify the authorization decision.
@@ -78,7 +84,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The 11 reports are grouped into Access Control (5) and Path Traversal (6).
+The study plan covers 32 topics. The 12 reports are grouped into Access Control (6) and Path Traversal (6).
 
 ### Server-side (14)
 
