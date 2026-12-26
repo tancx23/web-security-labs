@@ -8,6 +8,12 @@ Các báo cáo tổng hợp bằng chứng HTTP từ các bài thực hành củ
 
 ## Báo cáo Access Control
 
+### AC-05 · Lỗi phân quyền cho phép xem danh sách và xóa tài khoản người dùng
+
+Phiên kiểm thử không có quyền quản trị vẫn xem được hai tên tài khoản và xóa được một tài khoản. Báo cáo đối chiếu danh sách trước và sau khi xóa, đồng thời xác định các nguồn log cần thiết để kiểm tra quyết định phân quyền.
+
+[Báo cáo kỹ thuật](labs/access-control/05-url-based-access-control-can-be-circumvented/README.vi.md) · [Tóm tắt](labs/access-control/05-url-based-access-control-can-be-circumvented/summary.vi.md) · [Xem ảnh 7](labs/access-control/05-url-based-access-control-can-be-circumvented/evidence/AC-05-07-result.webp)
+
 ### AC-04 · Người dùng có thể tự thay đổi vai trò khi cập nhật hồ sơ
 
 Máy chủ cho phép tài khoản thường tự cấp quyền quản trị qua chức năng đổi email. Hai ảnh chụp cho thấy danh sách người dùng trước và sau khi ứng dụng xác nhận xóa tài khoản.
@@ -72,7 +78,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Kế hoạch học tập gồm 32 chủ đề. Hiện có 10 báo cáo, gồm 4 bài Access Control và 6 bài Path Traversal.
+Kế hoạch học tập gồm 32 chủ đề. Hiện có 11 báo cáo, gồm 5 bài Access Control và 6 bài Path Traversal.
 
 ### Phía máy chủ (14)
 

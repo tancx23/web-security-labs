@@ -1,0 +1,13 @@
+(index=edge_web OR index=app_web OR index=app_audit) request_id=*
+| where len(trim(request_id))>0 AND request_id!="-"
+| stats min(_time) as first_seen max(_time) as last_seen
+    values(index) as sources values(src_ip) as src_ip
+    values(edge_path) as edge_path values(edge_decision) as edge_decision
+    values(app_route) as app_route values(actor_id) as actor_id
+    values(authn_state) as authn_state values(authz_decision) as authz_decision
+    values(action) as action values(target_id) as target_id values(result) as result
+    by request_id
+| where isnotnull(mvfind(action,"^(user_list|user_delete)$"))
+| sort 0 - first_seen
+| convert ctime(first_seen) ctime(last_seen)
+| table first_seen last_seen request_id sources src_ip edge_path edge_decision app_route actor_id authn_state authz_decision action target_id result

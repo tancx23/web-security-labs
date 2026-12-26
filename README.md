@@ -8,6 +8,12 @@ These reports analyze HTTP evidence from PortSwigger training labs, assess impac
 
 ## Access Control reports
 
+### AC-05 · Broken access control exposed the user list and allowed account deletion
+
+A session without administrative privileges viewed two usernames and deleted one account. The report compares the account list before and after deletion and identifies the logs needed to verify the authorization decision.
+
+[Technical report](labs/access-control/05-url-based-access-control-can-be-circumvented/README.md) · [Executive summary](labs/access-control/05-url-based-access-control-can-be-circumvented/README.en.md) · [View capture 7](labs/access-control/05-url-based-access-control-can-be-circumvented/evidence/AC-05-07-result.webp)
+
 ### AC-04 · User role can be modified in user profile
 
 The email update feature allowed a standard user to grant themselves administrative privileges. Two captures show the user list before and after the application confirmed the deletion of another account.
@@ -72,7 +78,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The 10 reports are grouped into Access Control (4) and Path Traversal (6).
+The study plan covers 32 topics. The 11 reports are grouped into Access Control (5) and Path Traversal (6).
 
 ### Server-side (14)
 

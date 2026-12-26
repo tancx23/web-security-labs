@@ -2,6 +2,15 @@
 
 PortSwigger Web Security Academy · Web Security Labs
 
+## AC-05 · Broken access control exposed the user list and allowed account deletion
+
+**Broken access control** · Unauthorized listing and deletion of user accounts
+
+| Language | Summary | Report | SOC |
+| --- | --- | --- | --- |
+| English | [Overview](05-url-based-access-control-can-be-circumvented/README.en.md) | [Findings and evidence](05-url-based-access-control-can-be-circumvented/README.md) | [Analysis and SPL](05-url-based-access-control-can-be-circumvented/README.md#soc-analysis) |
+| Tiếng Việt | [Tóm tắt](05-url-based-access-control-can-be-circumvented/summary.vi.md) | [Phân tích và bằng chứng](05-url-based-access-control-can-be-circumvented/README.vi.md) | [Phân tích và SPL](05-url-based-access-control-can-be-circumvented/README.vi.md#phân-tích-soc) |
+
 ## AC-04 · User role can be modified in user profile
 
 **Apprentice** · **Solved** · Broken access control
