@@ -13,19 +13,19 @@ The `/my-account` endpoint accepts a user UUID in the `id` query parameter witho
 
 ## 2. Reconnaissance & Discovery
 1. Public blog post (*Procrastination*) displays `carlos` as the author link.  
-   `evidence/AC-07-author-carlos.jpg`
+   ![Author carlos](evidence/AC-07-author-carlos.png)
 2. Clicking `carlos` exposes UUID `43e888ac-72dc-443a-966d-379b509bf303` in `/blogs?userId=`.  
-   `evidence/AC-07-carlos-uuid-url.jpg`
+   ![Carlos UUID URL](evidence/AC-07-carlos-uuid-url.png)
 3. Authenticated session for `wiener` loads `/my-account?id=541fcb4e-66d1-42b0-8f12-6169747b3339`.  
-   `evidence/AC-07-wiener-account.jpg`
+   ![Wiener account](evidence/AC-07-wiener-account.png)
 
 ## 3. Exploitation & Evidence
 1. In Burp Repeater, keep `wiener`'s `session` cookie and request:
    ```http
    GET /my-account?id=43e888ac-72dc-443a-966d-379b509bf303 HTTP/2
    ```
-2. Server responds `200 OK` with `carlos`'s API key (`evidence/AC-07-carlos-api-key.jpg`).
-3. Submit API key (`evidence/AC-07-submit-solution.png`) and confirm lab completion (`evidence/AC-07-solved.png`).
+2. Server responds `200 OK` with `carlos`'s API key ![Carlos API key](evidence/AC-07-carlos-api-key.png).
+3. Submit API key ![Submit solution](evidence/AC-07-submit-solution.png) and confirm lab completion ![Lab solved](evidence/AC-07-solved.png).
 
 ## 4. Impact & Remediation
 * **Impact:** Horizontal privilege escalation and API key disclosure; UUID unpredictability fails once identifiers are leaked publicly.
