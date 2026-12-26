@@ -6,6 +6,32 @@
 
 Các báo cáo tổng hợp bằng chứng HTTP từ các bài thực hành của PortSwigger, phân tích tác động và đề xuất cách khắc phục. Mỗi báo cáo cũng nêu rõ dữ liệu SOC cần để xác minh sự cố.
 
+## Báo cáo Access Control
+
+### AC-04 · Người dùng có thể tự thay đổi vai trò khi cập nhật hồ sơ
+
+Máy chủ cho phép tài khoản thường tự cấp quyền quản trị qua chức năng đổi email. Hai ảnh chụp cho thấy danh sách người dùng trước và sau khi ứng dụng xác nhận xóa tài khoản.
+
+[Báo cáo kỹ thuật](labs/access-control/04-user-role-can-be-modified-in-user-profile/README.vi.md) · [Tóm tắt](labs/access-control/04-user-role-can-be-modified-in-user-profile/summary.vi.md) · [Xem ảnh 2](labs/access-control/04-user-role-can-be-modified-in-user-profile/evidence/AC-04-02-result.webp)
+
+### AC-03 · Ứng dụng xác định quyền dựa trên dữ liệu từ trình duyệt
+
+Báo cáo đối chiếu danh tính tài khoản đang đăng nhập với các thao tác quản trị mà ứng dụng cho phép.
+
+[Báo cáo kỹ thuật](labs/access-control/03-user-role-controlled-by-request-parameter/README.vi.md) · [Tóm tắt](labs/access-control/03-user-role-controlled-by-request-parameter/summary.vi.md) · [Xem ảnh 5](labs/access-control/03-user-role-controlled-by-request-parameter/evidence/AC-03-05-result.webp)
+
+### AC-02 · Chức năng quản trị thiếu kiểm soát truy cập dù dùng URL khó đoán
+
+Trang bán hàng ẩn liên kết quản trị nhưng ứng dụng vẫn hiển thị danh sách người dùng và cho phép xóa tài khoản.
+
+[Báo cáo kỹ thuật](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/README.vi.md) · [Tóm tắt](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/summary.vi.md) · [Xem ảnh 3](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/evidence/AC-02-03-solved.webp)
+
+### AC-01 · Chức năng quản trị thiếu kiểm soát truy cập
+
+Ứng dụng để lộ tên người dùng và cho phép xóa tài khoản. Báo cáo phân biệt việc lộ đường dẫn với lỗi thiếu kiểm tra quyền.
+
+[Báo cáo kỹ thuật](labs/access-control/01-unprotected-admin-functionality/README.vi.md) · [Tóm tắt](labs/access-control/01-unprotected-admin-functionality/summary.vi.md) · [Xem ảnh 2](labs/access-control/01-unprotected-admin-functionality/evidence/AC-01-02-lab-solved.webp)
+
 ## Báo cáo Path Traversal
 
 ### PT-06 · Lộ dữ liệu tài khoản Linux dù ứng dụng kiểm tra đuôi tệp ảnh
@@ -46,7 +72,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Mục lục gồm 32 chủ đề trong kế hoạch học tập. Thư mục Path Traversal hiện có sáu báo cáo. Các thư mục khác có câu hỏi định hướng phân tích.
+Kế hoạch học tập gồm 32 chủ đề. Hiện có 10 báo cáo, gồm 4 bài Access Control và 6 bài Path Traversal.
 
 ### Phía máy chủ (14)
 

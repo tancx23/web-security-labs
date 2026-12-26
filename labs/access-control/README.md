@@ -2,6 +2,15 @@
 
 PortSwigger Web Security Academy · Web Security Labs
 
+## AC-04 · User role can be modified in user profile
+
+**Apprentice** · **Solved** · Broken access control
+
+| Language | Summary | Report | SOC |
+| --- | --- | --- | --- |
+| English | [Overview](04-user-role-can-be-modified-in-user-profile/README.en.md) | [Findings and evidence](04-user-role-can-be-modified-in-user-profile/README.md) | [Analysis and SPL](04-user-role-can-be-modified-in-user-profile/README.md#soc-analysis) |
+| Tiếng Việt | [Tóm tắt](04-user-role-can-be-modified-in-user-profile/summary.vi.md) | [Phân tích và bằng chứng](04-user-role-can-be-modified-in-user-profile/README.vi.md) | [Phân tích và SPL](04-user-role-can-be-modified-in-user-profile/README.vi.md#phân-tích-soc) |
+
 ## AC-03 · User role controlled by request parameter
 
 **Apprentice** · **Solved** · Broken access control

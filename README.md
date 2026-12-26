@@ -6,6 +6,32 @@
 
 These reports analyze HTTP evidence from PortSwigger training labs, assess impact and recommend fixes. Each report also identifies the data a SOC analyst would need to verify a similar incident.
 
+## Access Control reports
+
+### AC-04 · User role can be modified in user profile
+
+The email update feature allowed a standard user to grant themselves administrative privileges. Two captures show the user list before and after the application confirmed the deletion of another account.
+
+[Technical report](labs/access-control/04-user-role-can-be-modified-in-user-profile/README.md) · [Executive summary](labs/access-control/04-user-role-can-be-modified-in-user-profile/README.en.md) · [View capture 2](labs/access-control/04-user-role-can-be-modified-in-user-profile/evidence/AC-04-02-result.webp)
+
+### AC-03 · User role controlled by request parameter
+
+The application trusted a role supplied by the browser. The report compares the account identity with the administrative actions the application allowed.
+
+[Technical report](labs/access-control/03-user-role-controlled-by-request-parameter/README.md) · [Executive summary](labs/access-control/03-user-role-controlled-by-request-parameter/README.en.md) · [View capture 5](labs/access-control/03-user-role-controlled-by-request-parameter/evidence/AC-03-05-result.webp)
+
+### AC-02 · Unprotected admin functionality with unpredictable URL
+
+The storefront hid the admin link, yet the application still displayed user records and accepted a deletion.
+
+[Technical report](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/README.md) · [Executive summary](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/README.en.md) · [View capture 3](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/evidence/AC-02-03-solved.webp)
+
+### AC-01 · Unprotected admin functionality
+
+The application exposed account names and allowed a user to be deleted. The report separates the disclosure of a page location from the missing authorization checks.
+
+[Technical report](labs/access-control/01-unprotected-admin-functionality/README.md) · [Executive summary](labs/access-control/01-unprotected-admin-functionality/README.en.md) · [View capture 2](labs/access-control/01-unprotected-admin-functionality/evidence/AC-01-02-lab-solved.webp)
+
 ## Path Traversal reports
 
 ### PT-06 · File path traversal, validation of file extension with null byte bypass
@@ -46,7 +72,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The Path Traversal folder contains six reports. The remaining topic folders contain review questions.
+The study plan covers 32 topics. The 10 reports are grouped into Access Control (4) and Path Traversal (6).
 
 ### Server-side (14)
 

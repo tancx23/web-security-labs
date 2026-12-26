@@ -1,0 +1,3 @@
+index=app_audit actor_id="wiener" action IN ("profile_update","role_change","user_delete")
+| sort 0 _time
+| table _time request_id actor_id target_id action old_role new_role result approval_id
