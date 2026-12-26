@@ -1,132 +1,45 @@
 # Web Security Labs
 
-**English** | [Tiếng Việt](README.vi.md)
+English | [Tiếng Việt](README.vi.md)
 
-**[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · SOC
+*tancx23 · PortSwigger Web Security Academy · Burp Suite · SOC*
 
 These reports analyze HTTP evidence from PortSwigger training labs, assess impact and recommend fixes. Each report also identifies the data a SOC analyst would need to verify a similar incident.
 
 ## Access Control reports
 
-### AC-06 · IDOR exposed another user’s API key
+**AC-07 · User ID controlled by request parameter, with unpredictable user IDs**
+A public blog author link exposed another user's UUID, allowing the same authenticated session to retrieve that user's profile and API key via `/my-account?id=`. Includes detailed SOC log capture, correlation indicators, and SPL/KQL detection queries.
+[Technical report](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/README.md) · [Executive summary](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/README.md#1-executive-summary) · [SPL](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/spl/profile-access-review.spl) · [Evidence](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/evidence/AC-07-carlos-api-key.jpg)
 
+**AC-06 · IDOR exposed another user’s API key**
 Two responses in the same authenticated session exposed different users’ profiles. The evidence confirms disclosure of another user’s API key. Subsequent use of that key remains unverified.
+[Technical report](labs/access-control/06-user-id-controlled-by-request-parameter/README.md) · [Executive summary (VI)](labs/access-control/06-user-id-controlled-by-request-parameter/summary.vi.md) · [SPL](labs/access-control/06-user-id-controlled-by-request-parameter/spl/profile-access-review.spl)
 
-[Technical report](labs/access-control/06-user-id-controlled-by-request-parameter/README.md) · [Executive summary](labs/access-control/06-user-id-controlled-by-request-parameter/README.en.md) · [Compare profiles](labs/access-control/06-user-id-controlled-by-request-parameter/README.md#technical-analysis-and-evidence)
+**AC-05 · Broken access control exposed the user list and allowed account deletion**
+A session without administrative privileges viewed two usernames and deleted one account.
 
-### AC-05 · Broken access control exposed the user list and allowed account deletion
+**AC-04 · User role can be modified in user profile**
+The email update feature allowed a standard user to grant themselves administrative privileges.
 
-A session without administrative privileges viewed two usernames and deleted one account. The report compares the account list before and after deletion and identifies the logs needed to verify the authorization decision.
+**AC-03 · User role controlled by request parameter**
+The application trusted a role supplied by the browser.
 
-[Technical report](labs/access-control/05-url-based-access-control-can-be-circumvented/README.md) · [Executive summary](labs/access-control/05-url-based-access-control-can-be-circumvented/README.en.md) · [View capture 7](labs/access-control/05-url-based-access-control-can-be-circumvented/evidence/AC-05-07-result.webp)
-
-### AC-04 · User role can be modified in user profile
-
-The email update feature allowed a standard user to grant themselves administrative privileges. Two captures show the user list before and after the application confirmed the deletion of another account.
-
-[Technical report](labs/access-control/04-user-role-can-be-modified-in-user-profile/README.md) · [Executive summary](labs/access-control/04-user-role-can-be-modified-in-user-profile/README.en.md) · [View capture 2](labs/access-control/04-user-role-can-be-modified-in-user-profile/evidence/AC-04-02-result.webp)
-
-### AC-03 · User role controlled by request parameter
-
-The application trusted a role supplied by the browser. The report compares the account identity with the administrative actions the application allowed.
-
-[Technical report](labs/access-control/03-user-role-controlled-by-request-parameter/README.md) · [Executive summary](labs/access-control/03-user-role-controlled-by-request-parameter/README.en.md) · [View capture 5](labs/access-control/03-user-role-controlled-by-request-parameter/evidence/AC-03-05-result.webp)
-
-### AC-02 · Unprotected admin functionality with unpredictable URL
-
+**AC-02 · Unprotected admin functionality with unpredictable URL**
 The storefront hid the admin link, yet the application still displayed user records and accepted a deletion.
 
-[Technical report](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/README.md) · [Executive summary](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/README.en.md) · [View capture 3](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/evidence/AC-02-03-solved.webp)
-
-### AC-01 · Unprotected admin functionality
-
-The application exposed account names and allowed a user to be deleted. The report separates the disclosure of a page location from the missing authorization checks.
-
-[Technical report](labs/access-control/01-unprotected-admin-functionality/README.md) · [Executive summary](labs/access-control/01-unprotected-admin-functionality/README.en.md) · [View capture 2](labs/access-control/01-unprotected-admin-functionality/evidence/AC-01-02-lab-solved.webp)
+**AC-01 · Unprotected admin functionality**
+The application exposed account names and allowed a user to be deleted.
 
 ## Path Traversal reports
 
-### PT-06 · File path traversal, validation of file extension with null byte bypass
-
-Three responses show the limits of extension checks. The report compares a JPEG, an error message and a response containing Linux account records.
-
-[Technical report](labs/path-traversal/06-file-extension-null-byte-bypass/README.md) · [Executive summary](labs/path-traversal/06-file-extension-null-byte-bypass/README.en.md) · [View capture 3](labs/path-traversal/06-file-extension-null-byte-bypass/evidence/PT-06-03-response.png)
-
-### PT-05 · File path traversal, validation of start of path
-
-The service checked the path prefix and still exposed Linux account data. The report compares two responses and explains how to verify which file the service opened.
-
-[Technical report](labs/path-traversal/05-validation-of-start-of-path/README.md) · [Executive summary](labs/path-traversal/05-validation-of-start-of-path/README.en.md) · [View capture 2](labs/path-traversal/05-validation-of-start-of-path/evidence/PT-05-02-response.png)
-
-### PT-04 · File path traversal, traversal sequences stripped with superfluous URL-decode
-
-Two responses shared the same status and media type. Their bodies revealed a product image in one case and Linux account records in the other. The report examines how to verify what reached the client.
-
-[Technical report](labs/path-traversal/04-superfluous-url-decode/README.md) · [Executive summary](labs/path-traversal/04-superfluous-url-decode/README.en.md) · [View capture 7](labs/path-traversal/04-superfluous-url-decode/evidence/PT-04-07-response.png)
-
-### PT-03 · File path traversal, traversal sequences stripped non-recursively
-
-The report links the browser’s product image reference to four HTTP responses and documents a Linux account data disclosure despite non-recursive filtering.
-
-[Technical report](labs/path-traversal/03-non-recursive-filter/README.md) · [Executive summary](labs/path-traversal/03-non-recursive-filter/README.en.md) · [View capture 6](labs/path-traversal/03-non-recursive-filter/evidence/PT-03-06-response.png)
-
-### PT-02 · File path traversal, traversal sequences blocked with absolute path bypass
-
-The product image service exposed Linux account records. The report examines the evidence in the response body and explains why an HTTP 400 error alone cannot establish that the service denied access.
-
-[Technical report](labs/path-traversal/02-absolute-path-bypass/README.md) · [Executive summary](labs/path-traversal/02-absolute-path-bypass/README.en.md) · [View capture 3](labs/path-traversal/02-absolute-path-bypass/evidence/PT-02-03-response.png)
-
-### PT-01 · File path traversal, simple case
-
-Two of the four responses captured in Burp Suite shared the same `200 OK` status and `image/jpeg` media type. One contained a product image. The other disclosed Linux account records.
-
-[Technical report](labs/path-traversal/01-simple-case/README.md) · [Executive summary](labs/path-traversal/01-simple-case/README.en.md) · [View capture 4](labs/path-traversal/01-simple-case/evidence/PT-01-04-response.png)
+**PT-06 · File path traversal, validation of file extension with null byte bypass**
+**PT-05 · File path traversal, validation of start of path**
+**PT-04 · File path traversal, traversal sequences stripped with superfluous URL-decode**
+**PT-03 · File path traversal, traversal sequences stripped non-recursively**
+**PT-02 · File path traversal, traversal sequences blocked with absolute path bypass**
+**PT-01 · File path traversal, simple case**
 
 ## Topic index
 
-The study plan covers 32 topics. The 12 reports are grouped into Access Control (6) and Path Traversal (6).
-
-### Server-side (14)
-
-- [SQL injection](labs/sql-injection/)
-- [Authentication](labs/authentication/)
-- [Path Traversal](labs/path-traversal/)
-- [OS command injection](labs/os-command-injection/)
-- [Business logic vulnerabilities](labs/business-logic/)
-- [Information disclosure](labs/information-disclosure/)
-- [Access control vulnerabilities](labs/access-control/)
-- [File upload vulnerabilities](labs/file-upload/)
-- [Race conditions](labs/race-conditions/)
-- [Server-side request forgery (SSRF)](labs/ssrf/)
-- [XML external entity (XXE) injection](labs/xxe/)
-- [NoSQL injection](labs/nosql-injection/)
-- [API testing](labs/api-testing/)
-- [Web cache deception](labs/web-cache-deception/)
-
-### Client-side (6)
-
-- [Cross-site scripting (XSS)](labs/xss/)
-- [Cross-site request forgery (CSRF)](labs/csrf/)
-- [Cross-origin resource sharing (CORS)](labs/cors/)
-- [Clickjacking](labs/clickjacking/)
-- [DOM-based vulnerabilities](labs/dom-based/)
-- [WebSockets](labs/websockets/)
-
-### Advanced (12)
-
-- [Insecure deserialization](labs/insecure-deserialization/)
-- [MCP server vulnerabilities](labs/mcp/)
-- [Web LLM attacks](labs/web-llm/)
-- [GraphQL API vulnerabilities](labs/graphql/)
-- [Server-side template injection](labs/server-side-template-injection/)
-- [Web cache poisoning](labs/web-cache-poisoning/)
-- [HTTP Host header attacks](labs/http-host-header/)
-- [HTTP request smuggling](labs/http-request-smuggling/)
-- [OAuth authentication](labs/oauth/)
-- [JWT](labs/jwt/)
-- [Prototype pollution](labs/prototype-pollution/)
-- [Essential skills](labs/essential-skills/)
-
----
-
-[Academy topics](https://portswigger.net/web-security/all-topics)
+The study plan covers 32 topics. The 13 reports are grouped into Access Control (7) and Path Traversal (6).

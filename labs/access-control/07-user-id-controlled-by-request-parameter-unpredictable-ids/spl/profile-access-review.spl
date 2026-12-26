@@ -1,0 +1,5 @@
+index=web_logs uri_path="/my-account" status=200
+| rex field=uri_query "id=(?<requested_uuid>[0-9a-fA-F-]{36})"
+| stats dc(requested_uuid) as unique_uuids values(requested_uuid) as uuids by session_id, src_ip
+| where unique_uuids > 1
+| table src_ip, session_id, unique_uuids, uuids
