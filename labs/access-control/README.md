@@ -2,6 +2,15 @@
 
 PortSwigger Web Security Academy · Web Security Labs
 
+## AC-03 · User role controlled by request parameter
+
+**Apprentice** · **Solved** · Broken access control
+
+| Language | Summary | Report | SOC |
+| --- | --- | --- | --- |
+| English | [Overview](03-user-role-controlled-by-request-parameter/README.en.md) | [Findings and evidence](03-user-role-controlled-by-request-parameter/README.md) | [Analysis and SPL](03-user-role-controlled-by-request-parameter/README.md#soc-analysis) |
+| Tiếng Việt | [Tóm tắt](03-user-role-controlled-by-request-parameter/summary.vi.md) | [Phân tích và bằng chứng](03-user-role-controlled-by-request-parameter/README.vi.md) | [Phân tích và SPL](03-user-role-controlled-by-request-parameter/README.vi.md#phân-tích-soc) |
+
 ## AC-02 · Unprotected admin functionality with unpredictable URL
 
 **Apprentice** · **Solved** · Broken access control

@@ -1,0 +1,16 @@
+index=app_audit app="app.example.com" earliest=-15m latest=now
+(operation="user.list" OR operation="user.delete")
+| eval op=lower(trim(operation)), result=lower(trim(coalesce(outcome,"unknown")))
+| eval decision=lower(trim(coalesce(authz_decision,"unknown"))), entitlement=lower(trim(coalesce(permission_at_event,"unknown")))
+| eval mismatch=lower(trim(coalesce(role_mismatch,"unknown"))), actor=trim(coalesce(actor_id,"-")), target=trim(coalesce(target_user,"-"))
+| eval finding=case(
+    result="success" AND decision="deny","DENY_WITH_SUCCESS",
+    result="success" AND entitlement="not_granted","OUTSIDE_PERMISSION",
+    result="success" AND mismatch="yes","MISMATCH_WITH_SUCCESS",
+    result="success" AND (decision!="allow" OR entitlement!="granted" OR in(actor,"","-","unknown") OR (op="user.delete" AND in(target,"","-","unknown"))),"REVIEW_CONTEXT",
+    result="denied" AND mismatch="yes","MISMATCH_DENIED",
+    mismatch="yes","MISMATCH_OTHER",
+    true(),"NO_MATCH")
+| eval priority=case(in(finding,"NO_MATCH","REVIEW_CONTEXT","MISMATCH_OTHER"),"Review",finding="MISMATCH_DENIED","Low",finding="MISMATCH_WITH_SUCCESS","Medium",op="user.delete","High",true(),"Medium")
+| where finding!="NO_MATCH"
+| table _time app request_id src actor_id target_user op result decision entitlement mismatch finding priority

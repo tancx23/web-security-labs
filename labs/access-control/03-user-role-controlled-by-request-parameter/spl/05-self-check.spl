@@ -1,0 +1,21 @@
+| makeresults count=8
+| streamstats count AS n
+| eval operation=if(n=6 OR n=8,"user.list","user.delete"), actor_id="demo-actor", target_user=if(operation="user.delete","demo-target",null())
+| eval outcome=case(n=5,"denied",n=6,"failure",true(),"success")
+| eval authz_decision=if(n=1 OR n=5,"deny","allow"), permission_at_event=case(n=2 OR n=8,"not_granted",n=4,null(),true(),"granted")
+| eval role_mismatch=if(in(n,2,3,5,6),"yes","no")
+| eval expected=case(n=1,"DENY_WITH_SUCCESS",n=2 OR n=8,"OUTSIDE_PERMISSION",n=3,"MISMATCH_WITH_SUCCESS",n=4,"REVIEW_CONTEXT",n=5,"MISMATCH_DENIED",n=6,"MISMATCH_OTHER",n=7,"NO_MATCH")
+| eval op=lower(trim(operation)), result=lower(trim(coalesce(outcome,"unknown")))
+| eval decision=lower(trim(coalesce(authz_decision,"unknown"))), entitlement=lower(trim(coalesce(permission_at_event,"unknown")))
+| eval mismatch=lower(trim(coalesce(role_mismatch,"unknown"))), actor=trim(coalesce(actor_id,"-")), target=trim(coalesce(target_user,"-"))
+| eval finding=case(
+    result="success" AND decision="deny","DENY_WITH_SUCCESS",
+    result="success" AND entitlement="not_granted","OUTSIDE_PERMISSION",
+    result="success" AND mismatch="yes","MISMATCH_WITH_SUCCESS",
+    result="success" AND (decision!="allow" OR entitlement!="granted" OR in(actor,"","-","unknown") OR (op="user.delete" AND in(target,"","-","unknown"))),"REVIEW_CONTEXT",
+    result="denied" AND mismatch="yes","MISMATCH_DENIED",
+    mismatch="yes","MISMATCH_OTHER",
+    true(),"NO_MATCH")
+| eval priority=case(in(finding,"NO_MATCH","REVIEW_CONTEXT","MISMATCH_OTHER"),"Review",finding="MISMATCH_DENIED","Low",finding="MISMATCH_WITH_SUCCESS","Medium",op="user.delete","High",true(),"Medium")
+| eval check_result=if(finding=expected,"PASS","FAIL")
+| table n operation outcome expected finding priority check_result

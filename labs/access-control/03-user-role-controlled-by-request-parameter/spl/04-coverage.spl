@@ -1,0 +1,7 @@
+index=app_audit app="app.example.com" earliest=-24h latest=now
+(operation="user.list" OR operation="user.delete")
+| eval no_id=if(in(trim(coalesce(request_id,"-")),"","-","unknown"),1,0)
+| eval no_compare=if(in(lower(trim(role_mismatch)),"yes","no"),0,1)
+| eval no_permission=if(in(lower(trim(permission_at_event)),"granted","not_granted"),0,1)
+| eval no_decision=if(in(lower(trim(authz_decision)),"allow","deny"),0,1)
+| stats count AS events sum(no_id) AS missing_id sum(no_compare) AS missing_comparison sum(no_permission) AS missing_entitlement sum(no_decision) AS missing_decision BY app operation

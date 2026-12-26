@@ -1,0 +1,4 @@
+index=web url_domain="app.example.com" earliest=-30m latest=now
+(uri_path="/my-account" OR uri_path="/admin" OR uri_path="/admin/*")
+| sort 0 _time
+| table _time src url_domain http_method uri_path status action user request_id
