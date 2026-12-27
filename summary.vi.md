@@ -2,16 +2,17 @@
 
 [English](README.en.md) | **Tiếng Việt** · [Trang chính](README.vi.md) · [32 chủ đề](README.vi.md#danh-mục-chủ-đề)
 
-**14 báo cáo** · [Access Control (8)](#access-control) · [Path Traversal (6)](#path-traversal)
+**15 báo cáo** · [Access Control (9)](#access-control) · [Path Traversal (6)](#path-traversal)
 
 Các báo cáo phân tích bằng chứng HTTP từ PortSwigger Web Security Academy. Mỗi bài có bản tóm tắt tác động và báo cáo kỹ thuật kèm bằng chứng, hướng khắc phục và phân tích SOC.
 
 ## Access Control
 
-Các bài AC-01 đến AC-05 ghi nhận thao tác quản trị trái phép. Các bài AC-06 đến AC-08 xác nhận lộ API key của người dùng khác. Chưa có bằng chứng cho thấy khóa đã được sử dụng.
+Các bài AC-01 đến AC-05 ghi nhận thao tác quản trị trái phép. Các bài AC-06 đến AC-08 xác nhận lộ API key của người dùng khác. Chưa có bằng chứng cho thấy khóa đã được sử dụng. AC-09 ghi nhận lộ mật khẩu và truy cập thành công vào tài khoản carlos.
 
 | Mã | Phát hiện | Tóm tắt | Kỹ thuật |
 | --- | --- | --- | --- |
+| **AC-09** | Bản ghi Live Chat làm lộ mật khẩu của tài khoản `carlos` ở dạng rõ. | [Tóm tắt](labs/access-control/09-insecure-direct-object-references/summary.vi.md) | [Báo cáo](labs/access-control/09-insecure-direct-object-references/README.vi.md) |
 | **AC-08** | Body của response chuyển hướng chứa API key của tài khoản khác. | [Tóm tắt](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/summary.vi.md) | [Báo cáo](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/README.vi.md) |
 | **AC-07** | Hồ sơ dùng UUID vẫn để lộ API key của tài khoản khác. | [Tóm tắt](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/summary.vi.md) | [Báo cáo](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/README.vi.md) |
 | **AC-06** | Cùng một phiên đăng nhập nhận được dữ liệu riêng của hai tài khoản. | [Tóm tắt](labs/access-control/06-user-id-controlled-by-request-parameter/summary.vi.md) | [Báo cáo](labs/access-control/06-user-id-controlled-by-request-parameter/README.vi.md) |

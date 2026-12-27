@@ -6,9 +6,15 @@
 
 Các báo cáo tổng hợp bằng chứng HTTP từ các bài thực hành của PortSwigger, phân tích tác động và đề xuất cách khắc phục. Mỗi báo cáo cũng nêu rõ dữ liệu SOC cần để xác minh sự cố.
 
-[Tổng hợp 14 báo cáo](summary.vi.md) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
+[Tổng hợp 15 báo cáo](summary.vi.md) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
 
 ## Báo cáo Access Control
+
+### AC-09 · Lộ mật khẩu qua bản ghi Live Chat (IDOR)
+
+Bản ghi Live Chat làm lộ mật khẩu của tài khoản `carlos` ở dạng rõ. Phiên hiện tại đã đọc được cuộc trò chuyện của người khác. Trang My Account xác nhận đăng nhập thành công.
+
+[Báo cáo kỹ thuật](labs/access-control/09-insecure-direct-object-references/README.vi.md) · [Tóm tắt](labs/access-control/09-insecure-direct-object-references/summary.vi.md) · [Bằng chứng](labs/access-control/09-insecure-direct-object-references/README.vi.md#phân-tích-kỹ-thuật-và-bằng-chứng) · [SPL](labs/access-control/09-insecure-direct-object-references/spl/transcript-access-review.spl) · [KQL](labs/access-control/09-insecure-direct-object-references/kql/transcript-access-review.kql)
 
 ### AC-08 · Lộ API key trong nội dung phản hồi chuyển hướng
 
@@ -98,7 +104,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Kế hoạch học tập gồm 32 chủ đề. Hiện có 14 báo cáo, gồm 8 bài Access Control và 6 bài Path Traversal.
+Kế hoạch học tập gồm 32 chủ đề. Hiện có 15 báo cáo, gồm 9 bài Access Control và 6 bài Path Traversal.
 
 ### Phía máy chủ (14)
 

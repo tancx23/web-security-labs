@@ -2,6 +2,15 @@
 
 PortSwigger Web Security Academy · Web Security Labs
 
+## AC-09 · Insecure direct object references
+
+**IDOR** · Live Chat transcript exposed the password for the `carlos` account.
+
+| Language | Summary | Report | SOC |
+| --- | --- | --- | --- |
+| English | [Overview](09-insecure-direct-object-references/README.en.md) | [Findings and evidence](09-insecure-direct-object-references/README.md) | [Analysis and queries](09-insecure-direct-object-references/README.md#soc-analysis) |
+| Tiếng Việt | [Tóm tắt](09-insecure-direct-object-references/summary.vi.md) | [Phân tích và bằng chứng](09-insecure-direct-object-references/README.vi.md) | [Phân tích và truy vấn](09-insecure-direct-object-references/README.vi.md#phân-tích-soc) |
+
 ## AC-08 · User ID controlled by request parameter with data leakage in redirect
 
 **IDOR** · API key exposure in a redirect response body

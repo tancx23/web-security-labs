@@ -6,9 +6,15 @@
 
 These reports analyze HTTP evidence from PortSwigger training labs, assess impact and recommend fixes. Each report also identifies the data a SOC analyst would need to verify a similar incident.
 
-[All 14 summaries](README.en.md) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
+[All 15 summaries](README.en.md) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
 
 ## Access Control reports
+
+### AC-09 · Insecure direct object references
+
+A Live Chat transcript exposed the plaintext password for the `carlos` account.The session received another user’s conversation. The My Account page confirmed successful login.
+
+[Technical report](labs/access-control/09-insecure-direct-object-references/README.md) · [Executive summary](labs/access-control/09-insecure-direct-object-references/README.en.md) · [Evidence](labs/access-control/09-insecure-direct-object-references/README.md#technical-analysis-and-evidence) · [SPL](labs/access-control/09-insecure-direct-object-references/spl/transcript-access-review.spl) · [KQL](labs/access-control/09-insecure-direct-object-references/kql/transcript-access-review.kql)
 
 ### AC-08 · User ID controlled by request parameter with data leakage in redirect
 
@@ -98,7 +104,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The 14 reports are grouped into Access Control (8) and Path Traversal (6).
+The study plan covers 32 topics. The 15 reports are grouped into Access Control (9) and Path Traversal (6).
 
 ### Server-side (14)
 

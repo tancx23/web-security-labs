@@ -1,0 +1,14 @@
+AppAudit
+| where action == "transcript_download" and tobool(content_delivered) == true
+| extend actor = trim(@"\s+", tostring(actor_id)), owner = trim(@"\s+", tostring(owner_id))
+| extend authz = trim(@"\s+", tostring(authz_decision)), delegated = trim(@"\s+", tostring(delegated_access))
+| extend review = case(
+    authz =~ "deny", "delivered_after_denial",
+    isempty(actor) or isempty(owner), "missing_identity",
+    actor == owner, "owner",
+    delegated =~ "false", "cross_account",
+    delegated =~ "true", "delegated",
+    "verify_delegation")
+| where review !in ("owner", "delegated")
+| project TimeGenerated, request_id, transcript_id, review, actor, owner, authz_decision, delegated_access, http_status
+| order by TimeGenerated desc

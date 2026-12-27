@@ -1,0 +1,13 @@
+index=app_audit action="transcript_download" content_delivered="true"
+| eval actor=trim(coalesce(tostring(actor_id),"")), owner=trim(coalesce(tostring(owner_id),""))
+| eval authz=lower(trim(tostring(authz_decision))), delegated=lower(trim(tostring(delegated_access)))
+| eval review=case(
+    authz="deny", "delivered_after_denial",
+    len(actor)=0 OR len(owner)=0, "missing_identity",
+    actor=owner, "owner",
+    delegated="false", "cross_account",
+    delegated="true", "delegated",
+    true(), "verify_delegation")
+| where review!="owner" AND review!="delegated"
+| table _time request_id transcript_id review actor owner authz_decision delegated_access http_status
+| sort 0 - _time

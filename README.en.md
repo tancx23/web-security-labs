@@ -2,16 +2,17 @@
 
 **English** | [Tiếng Việt](summary.vi.md) · [Home](README.md) · [32 topics](README.md#topic-index)
 
-**14 reports** · [Access Control (8)](#access-control) · [Path Traversal (6)](#path-traversal)
+**15 reports** · [Access Control (9)](#access-control) · [Path Traversal (6)](#path-traversal)
 
 These reports review HTTP evidence from PortSwigger Web Security Academy. Each entry links to a short impact summary and a technical report covering evidence, remediation and SOC analysis.
 
 ## Access Control
 
-AC-01 through AC-05 document unauthorized administrative actions. AC-06 through AC-08 confirm exposure of another user’s API key. Subsequent use of the key remains unverified.
+AC-01 through AC-05 document unauthorized administrative actions. AC-06 through AC-08 confirm exposure of another user’s API key. Subsequent use of the key remains unverified. AC-09 documents password disclosure and confirmed access to the carlos account.
 
 | ID | Finding | Summary | Technical report |
 | --- | --- | --- | --- |
+| **AC-09** | A Live Chat transcript exposed the plaintext password for the `carlos` account. | [Summary](labs/access-control/09-insecure-direct-object-references/README.en.md) | [Report](labs/access-control/09-insecure-direct-object-references/README.md) |
 | **AC-08** | The redirect response body contained another account’s API key. | [Summary](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/README.en.md) | [Report](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/README.md) |
 | **AC-07** | A profile identified by UUID exposed another user’s API key. | [Summary](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/README.en.md) | [Report](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/README.md) |
 | **AC-06** | One session received private data from two accounts. | [Summary](labs/access-control/06-user-id-controlled-by-request-parameter/README.en.md) | [Report](labs/access-control/06-user-id-controlled-by-request-parameter/README.md) |
