@@ -6,9 +6,15 @@
 
 Các báo cáo tổng hợp bằng chứng HTTP từ các bài thực hành của PortSwigger, phân tích tác động và đề xuất cách khắc phục. Mỗi báo cáo cũng nêu rõ dữ liệu SOC cần để xác minh sự cố.
 
-[Tổng hợp 13 báo cáo](summary.vi.md) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
+[Tổng hợp 14 báo cáo](summary.vi.md) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
 
 ## Báo cáo Access Control
+
+### AC-08 · Lộ API key trong nội dung phản hồi chuyển hướng
+
+Cùng một phiên đăng nhập nhận được dữ liệu của hai hồ sơ. Báo cáo đối chiếu nội dung HTML trong Burp Suite với giao diện trình duyệt và giải thích vì sao chuyển hướng vẫn có thể làm lộ khóa.
+
+[Báo cáo kỹ thuật](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/README.vi.md) · [Tóm tắt](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/summary.vi.md) · [Bằng chứng](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/README.vi.md#phân-tích-kỹ-thuật-và-bằng-chứng) · [SPL](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/spl/redirect-disclosure-review.spl) · [KQL](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/kql/redirect-disclosure-review.kql)
 
 ### AC-07 · Lỗi IDOR làm lộ API key dù hồ sơ dùng UUID
 
@@ -92,7 +98,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Kế hoạch học tập gồm 32 chủ đề. Hiện có 13 báo cáo, gồm 7 bài Access Control và 6 bài Path Traversal.
+Kế hoạch học tập gồm 32 chủ đề. Hiện có 14 báo cáo, gồm 8 bài Access Control và 6 bài Path Traversal.
 
 ### Phía máy chủ (14)
 

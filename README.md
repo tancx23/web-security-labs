@@ -6,9 +6,15 @@
 
 These reports analyze HTTP evidence from PortSwigger training labs, assess impact and recommend fixes. Each report also identifies the data a SOC analyst would need to verify a similar incident.
 
-[All 13 summaries](README.en.md) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
+[All 14 summaries](README.en.md) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
 
 ## Access Control reports
+
+### AC-08 · User ID controlled by request parameter with data leakage in redirect
+
+Two profiles reached the same authenticated session. The report compares the HTML recorded in Burp Suite with the browser view and explains how a redirect can disclose an API key.
+
+[Technical report](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/README.md) · [Executive summary](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/README.en.md) · [Evidence](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/README.md#technical-analysis-and-evidence) · [SPL](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/spl/redirect-disclosure-review.spl) · [KQL](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/kql/redirect-disclosure-review.kql)
 
 ### AC-07 · User ID controlled by request parameter, with unpredictable user IDs
 
@@ -92,7 +98,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The 13 reports are grouped into Access Control (7) and Path Traversal (6).
+The study plan covers 32 topics. The 14 reports are grouped into Access Control (8) and Path Traversal (6).
 
 ### Server-side (14)
 

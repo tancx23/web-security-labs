@@ -1,0 +1,9 @@
+index=app_audit action="profile_read" response_kind="redirect" api_key_in_body="true"
+| eval actor=trim(tostring(actor_id)), owner=trim(tostring(owner_id))
+| eval review=case(
+    lower(authz_decision)="deny", "denied_with_key",
+    isnull(actor) OR isnull(owner) OR actor="" OR owner="", "missing_identity",
+    actor!=owner, "cross_account",
+    true(), "same_account")
+| table _time request_id review actor owner authz_decision delegated_access http_status
+| sort 0 - _time

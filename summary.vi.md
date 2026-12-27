@@ -2,16 +2,17 @@
 
 [English](README.en.md) | **Tiếng Việt** · [Trang chính](README.vi.md) · [32 chủ đề](README.vi.md#danh-mục-chủ-đề)
 
-**13 báo cáo** · [Access Control (7)](#access-control) · [Path Traversal (6)](#path-traversal)
+**14 báo cáo** · [Access Control (8)](#access-control) · [Path Traversal (6)](#path-traversal)
 
 Các báo cáo phân tích bằng chứng HTTP từ PortSwigger Web Security Academy. Mỗi bài có bản tóm tắt tác động và báo cáo kỹ thuật kèm bằng chứng, hướng khắc phục và phân tích SOC.
 
 ## Access Control
 
-Các bài AC-01 đến AC-05 ghi nhận thao tác quản trị trái phép. Hai bài AC-06 và AC-07 xác nhận lộ API key của người dùng khác. Chưa có bằng chứng cho thấy khóa đã được sử dụng.
+Các bài AC-01 đến AC-05 ghi nhận thao tác quản trị trái phép. Các bài AC-06 đến AC-08 xác nhận lộ API key của người dùng khác. Chưa có bằng chứng cho thấy khóa đã được sử dụng.
 
 | Mã | Phát hiện | Tóm tắt | Kỹ thuật |
 | --- | --- | --- | --- |
+| **AC-08** | Body của response chuyển hướng chứa API key của tài khoản khác. | [Tóm tắt](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/summary.vi.md) | [Báo cáo](labs/access-control/08-user-id-controlled-by-request-parameter-with-data-leakage-in-redirect/README.vi.md) |
 | **AC-07** | Hồ sơ dùng UUID vẫn để lộ API key của tài khoản khác. | [Tóm tắt](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/summary.vi.md) | [Báo cáo](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/README.vi.md) |
 | **AC-06** | Cùng một phiên đăng nhập nhận được dữ liệu riêng của hai tài khoản. | [Tóm tắt](labs/access-control/06-user-id-controlled-by-request-parameter/summary.vi.md) | [Báo cáo](labs/access-control/06-user-id-controlled-by-request-parameter/README.vi.md) |
 | **AC-05** | Một phiên không có quyền quản trị xem được danh sách người dùng và xóa được tài khoản. | [Tóm tắt](labs/access-control/05-url-based-access-control-can-be-circumvented/summary.vi.md) | [Báo cáo](labs/access-control/05-url-based-access-control-can-be-circumvented/README.vi.md) |
