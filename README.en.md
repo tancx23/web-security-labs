@@ -1,25 +1,43 @@
-# Product image service disclosed Linux account data
+# Web Security Labs · Executive summaries
 
-**English** | [Tiếng Việt](summary.vi.md)
+**English** | [Tiếng Việt](summary.vi.md) · [Home](README.md) · [32 topics](README.md#topic-index)
 
-[Portfolio](../../../README.md) · [Path Traversal](../README.md) · [Full technical report](README.md)
+**13 reports** · [Access Control (7)](#access-control) · [Path Traversal (6)](#path-traversal)
 
-**Executive summary · PortSwigger Web Security Academy · Lab 01**
+These reports review HTTP evidence from PortSwigger Web Security Academy. Each entry links to a short impact summary and a technical report covering evidence, remediation and SOC analysis.
 
-A product image endpoint returned Linux account records. The valid image and the exposed file both arrived with HTTP status `200 OK` and content type `image/jpeg`. I distinguished them by examining the response bodies in Burp Suite.
+## Access Control
 
-## What the evidence shows
+AC-01 through AC-05 document unauthorized administrative actions. AC-06 and AC-07 confirm exposure of another user’s API key. Subsequent use of the key remains unverified.
 
-The lab exposed account names, user and group IDs, home directories and login shells. The four captures provide no evidence of plaintext password disclosure or changes to the server.
+| ID | Finding | Summary | Technical report |
+| --- | --- | --- | --- |
+| **AC-07** | A profile identified by UUID exposed another user’s API key. | [Summary](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/README.en.md) | [Report](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/README.md) |
+| **AC-06** | One session received private data from two accounts. | [Summary](labs/access-control/06-user-id-controlled-by-request-parameter/README.en.md) | [Report](labs/access-control/06-user-id-controlled-by-request-parameter/README.md) |
+| **AC-05** | A non-admin session could list users and delete an account. | [Summary](labs/access-control/05-url-based-access-control-can-be-circumvented/README.en.md) | [Report](labs/access-control/05-url-based-access-control-can-be-circumvented/README.md) |
+| **AC-04** | The email update feature let a user grant themselves administrator privileges. | [Summary](labs/access-control/04-user-role-can-be-modified-in-user-profile/README.en.md) | [Report](labs/access-control/04-user-role-can-be-modified-in-user-profile/README.md) |
+| **AC-03** | The server granted administrative access based on a role supplied by the browser. | [Summary](labs/access-control/03-user-role-controlled-by-request-parameter/README.en.md) | [Report](labs/access-control/03-user-role-controlled-by-request-parameter/README.md) |
+| **AC-02** | An admin page with an unpredictable address still allowed unauthorized account deletion. | [Summary](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/README.en.md) | [Report](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/README.md) |
+| **AC-01** | The admin panel exposed usernames and allowed unauthorized account deletion. | [Summary](labs/access-control/01-unprotected-admin-functionality/README.en.md) | [Report](labs/access-control/01-unprotected-admin-functionality/README.md) |
 
-## Recommended action
+## Path Traversal
 
-Restrict the service to approved product images. Verify that it rejects resources outside the image collection before reading them and that valid products still display the correct images.
+All six reports document Linux account records in image service responses. To establish what reached the browser, compare the response body with the file the server actually read.
 
-## Monitoring recommendation
+| ID | Finding | Summary | Technical report |
+| --- | --- | --- | --- |
+| **PT-06** | File extension checks failed to prevent disclosure of Linux account records. | [Summary](labs/path-traversal/06-file-extension-null-byte-bypass/README.en.md) | [Report](labs/path-traversal/06-file-extension-null-byte-bypass/README.md) |
+| **PT-05** | Checking the path prefix failed to confine reads to the image directory. | [Summary](labs/path-traversal/05-validation-of-start-of-path/README.en.md) | [Report](labs/path-traversal/05-validation-of-start-of-path/README.md) |
+| **PT-04** | Two responses shared a status code and media type. Only one contained a product image. | [Summary](labs/path-traversal/04-superfluous-url-decode/README.en.md) | [Report](labs/path-traversal/04-superfluous-url-decode/README.md) |
+| **PT-03** | A single filename filtering pass left data outside the image directory exposed. | [Summary](labs/path-traversal/03-non-recursive-filter/README.en.md) | [Report](labs/path-traversal/03-non-recursive-filter/README.md) |
+| **PT-02** | One request produced a file error. Another returned Linux account records. | [Summary](labs/path-traversal/02-absolute-path-bypass/README.en.md) | [Report](labs/path-traversal/02-absolute-path-bypass/README.md) |
+| **PT-01** | A response labeled `image/jpeg` contained Linux account data. | [Summary](labs/path-traversal/01-simple-case/README.en.md) | [Report](labs/path-traversal/01-simple-case/README.md) |
 
-Record the resource classification and the access decision against a request ID. This gives analysts a way to distinguish a small product thumbnail from an unintended file disclosure without retaining response bodies.
+## Remediation priorities
 
-**Status** · Confirmed in the training lab. Remediation has not been verified.
+- **Access Control** · Enforce permissions on the server for each resource and operation. Restrict which profile fields users can update.
+- **Path Traversal** · Restrict file access to the image directory and validate the resolved path before opening a file.
 
-[View the four Burp Suite captures](README.md#evidence) · [Review the acceptance criteria](README.md#remediation-and-acceptance-criteria) · [Read the SOC analysis](README.md#soc-analysis)
+---
+
+[Back to home](README.md) · [Tiếng Việt](summary.vi.md)

@@ -1,25 +1,43 @@
-# Dịch vụ tải ảnh sản phẩm làm lộ thông tin tài khoản Linux
+# Web Security Labs · Tổng hợp báo cáo
 
-[English](README.en.md) | **Tiếng Việt**
+[English](README.en.md) | **Tiếng Việt** · [Trang chính](README.vi.md) · [32 chủ đề](README.vi.md#danh-mục-chủ-đề)
 
-[Trang chính](../../../README.md) · [Path Traversal](../README.md) · [Báo cáo kỹ thuật](README.vi.md)
+**13 báo cáo** · [Access Control (7)](#access-control) · [Path Traversal (6)](#path-traversal)
 
-**Tóm tắt · PortSwigger Web Security Academy · Lab 01**
+Các báo cáo phân tích bằng chứng HTTP từ PortSwigger Web Security Academy. Mỗi bài có bản tóm tắt tác động và báo cáo kỹ thuật kèm bằng chứng, hướng khắc phục và phân tích SOC.
 
-Chức năng tải ảnh sản phẩm trong lab đã trả về các bản ghi tài khoản Linux. Cả ảnh hợp lệ và tệp hệ thống đều có mã HTTP `200 OK` và kiểu nội dung `image/jpeg`. Tôi xác định sự khác biệt khi đối chiếu phần thân phản hồi trong Burp Suite.
+## Access Control
 
-## Tác động
+Các bài AC-01 đến AC-05 ghi nhận thao tác quản trị trái phép. Hai bài AC-06 và AC-07 xác nhận lộ API key của người dùng khác. Chưa có bằng chứng cho thấy khóa đã được sử dụng.
 
-Dữ liệu bị lộ gồm tên tài khoản, mã người dùng và nhóm, thư mục cá nhân và shell đăng nhập. Bốn ảnh chụp chưa cho thấy mật khẩu dạng rõ bị lộ hoặc dữ liệu trên máy chủ bị thay đổi.
+| Mã | Phát hiện | Tóm tắt | Kỹ thuật |
+| --- | --- | --- | --- |
+| **AC-07** | Hồ sơ dùng UUID vẫn để lộ API key của tài khoản khác. | [Tóm tắt](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/summary.vi.md) | [Báo cáo](labs/access-control/07-user-id-controlled-by-request-parameter-unpredictable-ids/README.vi.md) |
+| **AC-06** | Cùng một phiên đăng nhập nhận được dữ liệu riêng của hai tài khoản. | [Tóm tắt](labs/access-control/06-user-id-controlled-by-request-parameter/summary.vi.md) | [Báo cáo](labs/access-control/06-user-id-controlled-by-request-parameter/README.vi.md) |
+| **AC-05** | Một phiên không có quyền quản trị xem được danh sách người dùng và xóa được tài khoản. | [Tóm tắt](labs/access-control/05-url-based-access-control-can-be-circumvented/summary.vi.md) | [Báo cáo](labs/access-control/05-url-based-access-control-can-be-circumvented/README.vi.md) |
+| **AC-04** | Chức năng đổi email cho phép người dùng tự cấp quyền quản trị. | [Tóm tắt](labs/access-control/04-user-role-can-be-modified-in-user-profile/summary.vi.md) | [Báo cáo](labs/access-control/04-user-role-can-be-modified-in-user-profile/README.vi.md) |
+| **AC-03** | Ứng dụng cấp quyền quản trị dựa trên vai trò do trình duyệt gửi. | [Tóm tắt](labs/access-control/03-user-role-controlled-by-request-parameter/summary.vi.md) | [Báo cáo](labs/access-control/03-user-role-controlled-by-request-parameter/README.vi.md) |
+| **AC-02** | Trang quản trị có URL khó đoán vẫn cho phép người dùng không đủ quyền xóa tài khoản. | [Tóm tắt](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/summary.vi.md) | [Báo cáo](labs/access-control/02-unprotected-admin-functionality-with-unpredictable-url/README.vi.md) |
+| **AC-01** | Trang quản trị để lộ tên người dùng và cho phép xóa tài khoản trái phép. | [Tóm tắt](labs/access-control/01-unprotected-admin-functionality/summary.vi.md) | [Báo cáo](labs/access-control/01-unprotected-admin-functionality/README.vi.md) |
 
-## Khuyến nghị khắc phục
+## Path Traversal
 
-Giới hạn quyền đọc của dịch vụ trong danh mục ảnh sản phẩm. Khi nghiệm thu, cần xác nhận ứng dụng từ chối tài nguyên ngoài phạm vi trước khi đọc tệp và vẫn hiển thị đúng ảnh cho sản phẩm hợp lệ.
+Cả sáu bài đều ghi nhận dữ liệu tài khoản Linux trong response của dịch vụ tải ảnh. Để xác định dữ liệu đã gửi đến trình duyệt, cần đối chiếu nội dung response với tệp mà máy chủ thực sự đọc.
 
-## Khuyến nghị giám sát
+| Mã | Phát hiện | Tóm tắt | Kỹ thuật |
+| --- | --- | --- | --- |
+| **PT-06** | Dịch vụ vẫn trả dữ liệu tài khoản Linux dù đã kiểm tra đuôi tệp. | [Tóm tắt](labs/path-traversal/06-file-extension-null-byte-bypass/summary.vi.md) | [Báo cáo](labs/path-traversal/06-file-extension-null-byte-bypass/README.vi.md) |
+| **PT-05** | Điều kiện kiểm tra phần đầu đường dẫn chưa giới hạn được tệp mà dịch vụ có thể đọc. | [Tóm tắt](labs/path-traversal/05-validation-of-start-of-path/summary.vi.md) | [Báo cáo](labs/path-traversal/05-validation-of-start-of-path/README.vi.md) |
+| **PT-04** | Hai response có cùng mã HTTP và kiểu nội dung nhưng chỉ một response chứa ảnh sản phẩm. | [Tóm tắt](labs/path-traversal/04-superfluous-url-decode/summary.vi.md) | [Báo cáo](labs/path-traversal/04-superfluous-url-decode/README.vi.md) |
+| **PT-03** | Sau một lần lọc tên tệp, dịch vụ vẫn trả dữ liệu ngoài thư mục ảnh. | [Tóm tắt](labs/path-traversal/03-non-recursive-filter/summary.vi.md) | [Báo cáo](labs/path-traversal/03-non-recursive-filter/README.vi.md) |
+| **PT-02** | Một request gặp lỗi tệp. Một request khác vẫn nhận được dữ liệu tài khoản Linux. | [Tóm tắt](labs/path-traversal/02-absolute-path-bypass/summary.vi.md) | [Báo cáo](labs/path-traversal/02-absolute-path-bypass/README.vi.md) |
+| **PT-01** | Response mang nhãn `image/jpeg` chứa thông tin tài khoản Linux. | [Tóm tắt](labs/path-traversal/01-simple-case/summary.vi.md) | [Báo cáo](labs/path-traversal/01-simple-case/README.vi.md) |
 
-Ghi loại tài nguyên và kết quả kiểm tra quyền theo mã yêu cầu. SOC có thể dùng các trường này để phân biệt ảnh thu nhỏ hợp lệ với sự cố trả nhầm tệp mà không phải lưu toàn bộ nội dung phản hồi.
+## Ưu tiên khắc phục
 
-**Trạng thái** · Đã xác nhận lộ dữ liệu trong môi trường lab. Chưa xác minh kết quả khắc phục.
+- **Access Control** · Kiểm tra quyền của người dùng đối với từng tài nguyên và thao tác trên máy chủ. Giới hạn các trường hồ sơ được phép cập nhật.
+- **Path Traversal** · Giới hạn quyền đọc trong thư mục ảnh và xác minh đường dẫn cuối cùng trước khi mở tệp.
 
-[Đối chiếu bốn ảnh Burp Suite](README.vi.md#bằng-chứng) · [Tiêu chí nghiệm thu](README.vi.md#khắc-phục-và-nghiệm-thu) · [Phân tích SOC](README.vi.md#phân-tích-soc)
+---
+
+[Về trang chính](README.vi.md) · [English](README.en.md)
