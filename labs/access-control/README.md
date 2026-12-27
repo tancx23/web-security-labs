@@ -2,6 +2,15 @@
 
 PortSwigger Web Security Academy · Web Security Labs
 
+## AC-10 · User ID controlled by request parameter with password disclosure
+
+**IDOR** · Administrator password disclosure in the account page response
+
+| Language | Summary | Report | SOC |
+| --- | --- | --- | --- |
+| English | [Overview](10-user-id-controlled-by-request-parameter-with-password-disclosure/README.en.md) | [Findings and evidence](10-user-id-controlled-by-request-parameter-with-password-disclosure/README.md) | [Analysis and queries](10-user-id-controlled-by-request-parameter-with-password-disclosure/README.md#soc-analysis) |
+| Tiếng Việt | [Tóm tắt](10-user-id-controlled-by-request-parameter-with-password-disclosure/summary.vi.md) | [Phân tích và bằng chứng](10-user-id-controlled-by-request-parameter-with-password-disclosure/README.vi.md) | [Phân tích và truy vấn](10-user-id-controlled-by-request-parameter-with-password-disclosure/README.vi.md#phân-tích-soc) |
+
 ## AC-09 · Insecure direct object references
 
 **IDOR** · Live Chat transcript exposed the password for the `carlos` account.

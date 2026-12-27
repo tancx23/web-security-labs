@@ -6,13 +6,19 @@
 
 These reports analyze HTTP evidence from PortSwigger training labs, assess impact and recommend fixes. Each report also identifies the data a SOC analyst would need to verify a similar incident.
 
-[All 15 summaries](README.en.md) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
+[All 16 summaries](README.en.md) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
 
 ## Access Control reports
 
+### AC-10 · User ID controlled by request parameter with password disclosure
+
+My Account returned the administrator’s plaintext password to the session associated with `wiener`.The report compares the HTML response with the rendered page and the confirmed account deletion in the lab.
+
+[Technical report](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/README.md) · [Executive summary](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/README.en.md) · [Evidence](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/README.md#technical-analysis-and-evidence) · [SPL](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/spl/profile-password-exposure.spl) · [KQL](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/kql/profile-password-exposure.kql)
+
 ### AC-09 · Insecure direct object references
 
-A Live Chat transcript exposed the plaintext password for the `carlos` account.The session received another user’s conversation. The My Account page confirmed successful login.
+A Live Chat transcript exposed the plaintext password for the `carlos` account. The session received another user’s conversation. The My Account page confirmed successful login.
 
 [Technical report](labs/access-control/09-insecure-direct-object-references/README.md) · [Executive summary](labs/access-control/09-insecure-direct-object-references/README.en.md) · [Evidence](labs/access-control/09-insecure-direct-object-references/README.md#technical-analysis-and-evidence) · [SPL](labs/access-control/09-insecure-direct-object-references/spl/transcript-access-review.spl) · [KQL](labs/access-control/09-insecure-direct-object-references/kql/transcript-access-review.kql)
 
@@ -104,7 +110,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The 15 reports are grouped into Access Control (9) and Path Traversal (6).
+The study plan covers 32 topics. The 16 reports are grouped into Access Control (10) and Path Traversal (6).
 
 ### Server-side (14)
 

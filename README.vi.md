@@ -6,9 +6,15 @@
 
 Các báo cáo tổng hợp bằng chứng HTTP từ các bài thực hành của PortSwigger, phân tích tác động và đề xuất cách khắc phục. Mỗi báo cáo cũng nêu rõ dữ liệu SOC cần để xác minh sự cố.
 
-[Tổng hợp 15 báo cáo](summary.vi.md) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
+[Tổng hợp 16 báo cáo](summary.vi.md) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
 
 ## Báo cáo Access Control
+
+### AC-10 · Lộ mật khẩu quản trị qua trang My Account
+
+Trang My Account trả về mật khẩu của `administrator` trong HTML cho phiên của `wiener`. Báo cáo đối chiếu HTML với giao diện và kết quả xóa tài khoản trong lab.
+
+[Báo cáo kỹ thuật](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/README.vi.md) · [Tóm tắt](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/summary.vi.md) · [Bằng chứng](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/README.vi.md#phân-tích-kỹ-thuật-và-bằng-chứng) · [SPL](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/spl/profile-password-exposure.spl) · [KQL](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/kql/profile-password-exposure.kql)
 
 ### AC-09 · Lộ mật khẩu qua bản ghi Live Chat (IDOR)
 
@@ -104,7 +110,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Kế hoạch học tập gồm 32 chủ đề. Hiện có 15 báo cáo, gồm 9 bài Access Control và 6 bài Path Traversal.
+Kế hoạch học tập gồm 32 chủ đề. Hiện có 16 báo cáo, gồm 10 bài Access Control và 6 bài Path Traversal.
 
 ### Phía máy chủ (14)
 
