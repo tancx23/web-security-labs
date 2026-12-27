@@ -13,18 +13,18 @@ Endpoint `/my-account` nhận UUID qua tham số `id` nhưng không kiểm tra q
 
 ## 2. Trinh sát & Phát hiện
 1. Bài viết *Procrastination* hiển thị tên tác giả `carlos`.  
-   `evidence/AC-07-author-carlos.jpg`
+   `evidence/AC-07-author-carlos.png`
 2. Bấm vào `carlos` làm lộ UUID `43e888ac-72dc-443a-966d-379b509bf303` trên `/blogs?userId=`.  
-   `evidence/AC-07-carlos-uuid-url.jpg`
+   `evidence/AC-07-carlos-uuid-url.png`
 3. Phiên của `wiener` truy cập `/my-account?id=541fcb4e-66d1-42b0-8f12-6169747b3339`.  
-   `evidence/AC-07-wiener-account.jpg`
+   `evidence/AC-07-wiener-account.png`
 
 ## 3. Khai thác & Bằng chứng
 1. Trong Burp Repeater, giữ cookie `session` của `wiener` và gửi:
    ```http
    GET /my-account?id=43e888ac-72dc-443a-966d-379b509bf303 HTTP/2
    ```
-2. Phản hồi `200 OK` trả về API key của `carlos` (`evidence/AC-07-carlos-api-key.jpg`).
+2. Phản hồi `200 OK` trả về API key của `carlos` (`evidence/AC-07-carlos-api-key.png`).
 3. Nộp API key (`evidence/AC-07-submit-solution.png`) và xác nhận hoàn tất lab (`evidence/AC-07-solved.png`).
 
 ## 4. Tác động & Khắc phục
