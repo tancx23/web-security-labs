@@ -1,54 +1,119 @@
 # AC-07 · User ID controlled by request parameter, with unpredictable user IDs
 
-[English](README.md) | [Tiếng Việt](README.vi.md)
+**English** | [Tiếng Việt](README.vi.md) · [Executive brief](README.en.md)
 
-* **Platform:** PortSwigger Web Security Academy
-* **Category:** Access Control / IDOR (Insecure Direct Object Reference)
-* **Severity:** High (Horizontal Privilege Escalation / Sensitive Data Exposure)
-* **Tools:** Burp Suite (Proxy, Repeater)
-* **Evidence:** `evidence/` · **SPL:** `spl/profile-access-review.spl`
+* **Platform** · PortSwigger Web Security Academy
+* **Category** · Access Control / IDOR (Insecure Direct Object Reference)
+* **Severity** · High (Horizontal Privilege Escalation / Sensitive Data Exposure)
+* **Tools** · Burp Suite (Proxy, Repeater)
+* [Evidence](evidence/) · [SPL](spl/profile-access-review.spl) · [KQL](kql/profile-access-review.kql)
 
 ## 1. Executive Summary
-The `/my-account` endpoint accepts a user UUID in the `id` query parameter without verifying ownership against the authenticated session. Although UUIDs are unpredictable, `carlos`'s UUID is leaked via public blog author links (`/blogs?userId=`). Authenticated as `wiener`, substituting `carlos`'s UUID into `/my-account?id=` returns `200 OK` with `carlos`'s profile and API key (`5Bj9TXtJwqeFUzwbnkjQReAYWHn5bn9z`).
 
-## 2. Reconnaissance & Discovery
-1. Public blog post (*Procrastination*) displays `carlos` as the author link.  
-   ![Author carlos](evidence/AC-07-author-carlos.png)
-2. Clicking `carlos` exposes UUID `43e888ac-72dc-443a-966d-379b509bf303` in `/blogs?userId=`.  
-   ![Carlos UUID URL](evidence/AC-07-carlos-uuid-url.png)
-3. Authenticated session for `wiener` loads `/my-account?id=541fcb4e-66d1-42b0-8f12-6169747b3339`.  
-   ![Wiener account](evidence/AC-07-wiener-account.png)
+The application returned two private profiles in the same authenticated session. The session belonging to `wiener` received the full API key associated with `carlos`. This is an insecure direct object reference (IDOR) affecting profile confidentiality.
 
-## 3. Exploitation & Evidence
-1. In Burp Repeater, keep `wiener`'s `session` cookie and request:
-   ```http
-   GET /my-account?id=43e888ac-72dc-443a-966d-379b509bf303 HTTP/2
-   ```
-2. Server responds `200 OK` with `carlos`'s API key ![Carlos API key](evidence/AC-07-carlos-api-key.png).
-3. Submit API key ![Submit solution](evidence/AC-07-submit-solution.png) and confirm lab completion ![Lab solved](evidence/AC-07-solved.png).
+<a name="technical-analysis-and-evidence"></a>
+
+## 2. Technical analysis and evidence
+
+The blog and **My Account** both display a username. On the blog, it identifies the author. On the account page, it identifies the owner of the private profile. Comparing that owner with the signed-in user establishes whose data the session received.
+
+### Public author information
+
+The post *Procrastination* credits `carlos` beside the publication date of 2 December 2026. Readers can see the author’s name alongside the article. The byline gives no information about which account is signed in.
+
+![Author and publication date on Procrastination](evidence/AC-07-author-carlos.png)
+
+### Identifier on the author page
+
+The author page lists *Procrastination* and uses a UUID in its URL to identify the author. Readers can encounter this identifier during normal use of the public blog.
+
+A UUID distinguishes one account from another. Even when the identifier is hard to guess, the server must check the viewer’s permissions before returning private account data.
+
+![Article on the public author listing](evidence/AC-07-carlos-uuid-url.png)
+
+### Profile of the signed-in user
+
+In Burp Suite, the **Render** view shows **My Account** with the username `wiener`. The response contains the email address and API key associated with that profile.
+
+The profile for `wiener` provides a reference for this session. The request cookie helps establish which transactions belong to the same session. The username and API key in each response identify the data the server returned.
+
+![Response identifying wiener as the profile owner](evidence/AC-07-wiener-account.png)
+
+## 3. Comparing profiles in the same session
+
+### Profile owners in the two responses
+
+The two requests recorded in Burp Suite carry the same session cookie. One response contains the profile for `wiener` and the other contains the profile for `carlos`. The API key values also differ between the two profiles.
+
+| Observation | Profile for `wiener` | Profile for `carlos` |
+| --- | --- | --- |
+| Signed-in account | `wiener` | `wiener` |
+| Username on **My Account** | `wiener` | `carlos` |
+| API key in the response | Key belonging to `wiener` | Key belonging to `carlos` |
+| Relationship to the profile | Owner | Another user |
+
+The blog already displays the name `carlos` publicly. The evidence of an authorization failure is that **the session belonging to `wiener` received the API key for `carlos`**. An ordinary user could read private data belonging to another account at the same privilege level.
+
+![Response identifying carlos as the profile owner](evidence/AC-07-carlos-api-key.png)
+
+### Data visible on My Account
+
+The browser displays the username `carlos` and the full value of **Your API Key**. This value matches the key in the response for `carlos` recorded by Burp Suite.
+
+The viewer could read the key directly on the account page. Once the server sends a key in the response, masking its value in the interface still leaves the data available to the browser.
+
+![Account name visible in the browser](evidence/AC-07-submit-solution.png)
+
+### Email update form
+
+On the **My Account** page for `carlos`, an **Email** field and an **Update email** button appear below the account details.
+
+The form shows that the interface offers an email update. No recorded response confirms that the server saved a change to this account. The evidence establishes read access only.
+
+![Email update form on the account page](evidence/AC-07-solved.png)
+
+### Scope of the authorization failure
+
+On **My Account**, authentication identifies the account using the session. Authorization determines which profiles and fields that account may read. The application returned private data belonging to `carlos` while the session belonged to `wiener`.
+
+Identifying the underlying cause requires correlating the authenticated identity, the owner of the returned record and the authorization decision in application logs. The available evidence leaves open whether the server omitted a check or applied an incorrect condition.
 
 ## 4. Impact & Remediation
-* **Impact:** Horizontal privilege escalation and API key disclosure; UUID unpredictability fails once identifiers are leaked publicly.
-* **Remediation:** Derive user identity from the server-side session, enforce `session.user_id == resource.owner_id` (`403 Forbidden`), decouple public author slugs from internal UUIDs, and rotate exposed API keys.
+
+The exposed key may carry permissions for an API. Any further impact depends on its scope, validity and additional authentication requirements. The available evidence does not establish use of the key or account takeover.
+
+- Resolve the owner of **My Account** from the authenticated session. For delegated access, verify the grant for the specific profile and operation before releasing any data.
+- Separate public author fields from private account records. Show only a masked key reference on routine profile views. Revoke and replace any exposed live key and review its activity.
+- Add regression tests for the owner, an unrelated user and an authorized delegate. Check that denied responses contain no private fields.
+
+<a name="soc-analysis"></a>
 
 ## 5. SOC Analyst Capture & Incident Tracing
 
 ### 5.1 Log Capture & Timeline
-Reconstructed web server / reverse proxy / WAF log sequence showing `wiener`'s session harvesting `carlos`'s UUID and querying a different user's profile with `200 OK`:
+
+Illustrative application events with surrogate identifiers and no secret values.
 
 ```text
-[18:50:12] src_ip=203.0.113.45 user=wiener session=SESS_WIENER_01 method=GET uri="/post?postId=9" status=200
-[18:50:18] src_ip=203.0.113.45 user=wiener session=SESS_WIENER_01 method=GET uri="/blogs?userId=43e888ac-72dc-443a-966d-379b509bf303" status=200
-[18:50:31] src_ip=203.0.113.45 user=wiener session=SESS_WIENER_01 method=GET uri="/my-account?id=541fcb4e-66d1-42b0-8f12-6169747b3339" status=200
-[18:50:49] src_ip=203.0.113.45 user=wiener session=SESS_WIENER_01 method=GET uri="/my-account?id=43e888ac-72dc-443a-966d-379b509bf303" status=200  <-- [ALERT: IDOR]
+18:50:31  request_id=R1  actor_id=A  owner_id=A  action=profile_read  result=success
+18:50:49  request_id=R2  actor_id=A  owner_id=B  action=profile_read  result=success
 ```
 
+In `R1`, the signed-in user and profile owner are both `A`. In `R2`, the actor remains `A` while the returned record belongs to `B`. Prioritize `R2` and check whether a valid delegation covered that read at the time. Neither example event records whether the response included an API key.
+
 ### 5.2 Correlation & Triage
-* **Pivot Keys:** Correlate by `session_id` combined with `src_ip` and `User-Agent` to distinguish accidental configuration issues from intentional cross-account access.
-* **Priority Signal:** `200 OK` responses on `/my-account?id=` where the requested `id` does not match the session owner, especially shortly after a `/blogs?userId=` lookup.
+
+Correlate application, authentication and authorization events by `request_id` and time. Compare the server-side session principal (`actor_id`) with the owner of the actual record returned (`owner_id`). Both must use the same identifier scheme. A client-supplied identifier tells the analyst which object was requested, leaving the response contents unconfirmed.
+
+Prioritize mismatches where `api_key_in_response=true`. Check `authz_decision`, delegation scope and source IP before classifying an event. Review downstream usage separately using a non-secret key reference. Log a Boolean flag for key presence and keep raw keys, cookies and response bodies out of logs.
 
 ### 5.3 Detection Logic (SPL / KQL)
-**Splunk (SPL)** (also saved in `spl/profile-access-review.spl`):
+
+Both queries flag sessions associated with multiple profile identifiers for review. The status code and identifier count alone cannot establish disclosure. These examples have not been tested against production logs.
+
+[Splunk SPL](spl/profile-access-review.spl)
+
 ```spl
 index=web_logs uri_path="/my-account" status=200
 | rex field=uri_query "id=(?<requested_uuid>[0-9a-fA-F-]{36})"
@@ -57,7 +122,8 @@ index=web_logs uri_path="/my-account" status=200
 | table src_ip, session_id, unique_uuids, uuids
 ```
 
-**KQL (Microsoft Sentinel / Defender):**
+[KQL](kql/profile-access-review.kql)
+
 ```kql
 WebAccessLogs
 | where RequestUri has "/my-account?id=" and HttpStatusCode == 200
@@ -67,6 +133,5 @@ WebAccessLogs
 ```
 
 ### 5.4 Incident Response & Verification
-1. **Triage & Scope:** Query all `200 OK` requests to `/my-account?id=` matching the attacker's `session_id` or `src_ip` to list every exposed victim account.
-2. **Containment:** Invalidate the involved session (`SESS_WIENER_01`), suspend the account if malicious, and enable temporary WAF/rate-limit monitoring for mismatched user-to-ID access.
-3. **Eradication, Recovery & Verification:** Rotate affected API keys, deploy server-side ownership enforcement (`403 Forbidden`), and verify that cross-UUID queries are blocked post-patch.
+
+Verify delegation at the time of access and the fields actually returned. Revoke and replace any exposed live key and review its usage logs. After remediation, confirm that each user can read only authorized profiles.

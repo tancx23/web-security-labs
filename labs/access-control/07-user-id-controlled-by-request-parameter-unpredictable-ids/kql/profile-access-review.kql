@@ -1,0 +1,5 @@
+WebAccessLogs
+| where RequestUri has "/my-account?id=" and HttpStatusCode == 200
+| extend RequestedUUID = extract(@"id=([0-9a-fA-F-]{36})", 1, RequestUri)
+| summarize UniqueUUIDs = dcount(RequestedUUID), UUIDList = make_set(RequestedUUID) by SessionId, SrcIP, bin(TimeGenerated, 15m)
+| where UniqueUUIDs > 1

@@ -1,11 +1,31 @@
-# Tóm tắt AC-07: User ID controlled by request parameter, with unpredictable user IDs
+# AC-07 · Lộ API key của tài khoản khác
 
-- **Lỗ hổng:** IDOR / Broken Access Control tại endpoint `/my-account?id=<uuid>`, kết hợp rò rỉ UUID qua liên kết tác giả `/blogs?userId=<uuid>`.
-- **Bằng chứng chính:**
-  - `evidence/AC-07-author-carlos.jpg`: Tên tác giả `carlos` trên bài viết công khai.
-  - `evidence/AC-07-carlos-uuid-url.jpg`: UUID `43e888ac-72dc-443a-966d-379b509bf303` lộ qua URL `/blogs?userId=`.
-  - `evidence/AC-07-wiener-account.jpg`: Request/response hợp lệ của `wiener` (`541fcb4e-66d1-42b0-8f12-6169747b3339`).
-  - `evidence/AC-07-carlos-api-key.jpg`: Dùng cookie phiên của `wiener` truy xuất API key của `carlos` (`5Bj9TXtJwqeFUzwbnkjQReAYWHn5bn9z`).
-  - `evidence/AC-07-submit-solution.png`: Nộp API key của `carlos`.
-  - `evidence/AC-07-solved.png`: Xác nhận hoàn tất lab.
-- **Truy vết SOC:** Xem `spl/profile-access-review.spl` và mục 5 (SOC Analyst Capture & Incident Tracing) trong `README.vi.md`.
+[English](README.en.md) | **Tiếng Việt** · [Báo cáo kỹ thuật](README.vi.md)
+
+## Phát hiện
+
+Một phiên đăng nhập nhận được dữ liệu riêng của hai tài khoản. Hồ sơ thứ hai chứa đầy đủ API key của người dùng khác dù ứng dụng dùng UUID để định danh hồ sơ.
+
+## Tác động
+
+Đã xác nhận việc lộ dữ liệu riêng. Cần đối chiếu phạm vi quyền và lịch sử sử dụng khóa để xác định ảnh hưởng đến các dịch vụ liên quan. Chưa ghi nhận bằng chứng sửa hồ sơ hay chiếm quyền tài khoản.
+
+## Việc cần ưu tiên
+
+Giới hạn quyền đọc hồ sơ cho chủ tài khoản và người được ủy quyền hợp lệ. Loại bỏ giá trị đầy đủ của khóa khỏi response thông thường. Nếu khóa đang hoạt động bị lộ, thu hồi, cấp lại và rà soát hoạt động liên quan theo mã quản lý khóa.
+
+[Bằng chứng](README.vi.md#phân-tích-kỹ-thuật-và-bằng-chứng) · [Phân tích SOC](README.vi.md#phân-tích-soc)
+
+## Bằng chứng
+
+![Tên tác giả và ngày đăng bài Procrastination](evidence/AC-07-author-carlos.png)
+
+![Bài Procrastination trong danh sách bài viết của tác giả](evidence/AC-07-carlos-uuid-url.png)
+
+![Response hiển thị hồ sơ wiener](evidence/AC-07-wiener-account.png)
+
+![Response hiển thị hồ sơ carlos](evidence/AC-07-carlos-api-key.png)
+
+![Trình duyệt hiển thị tên tài khoản carlos](evidence/AC-07-submit-solution.png)
+
+![Biểu mẫu cập nhật email trên trang tài khoản](evidence/AC-07-solved.png)
