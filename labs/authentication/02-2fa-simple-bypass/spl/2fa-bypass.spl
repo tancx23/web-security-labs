@@ -1,0 +1,6 @@
+index=web (uri_path="/login" OR uri_path="/login2" OR uri_path="/my-account")
+| stats values(uri_path) as paths, count(eval(uri_path="/login" AND method="POST")) as login_posts, count(eval(uri_path="/login2" AND method="POST")) as mfa_posts, count(eval(uri_path="/my-account" AND http_status=200)) as account_views by session_id, src_ip
+| where login_posts > 0 AND account_views > 0 AND mfa_posts == 0
+| eval pattern="2fa_bypass_direct_account_access"
+| table _time src_ip session_id login_posts mfa_posts account_views paths pattern
+| sort 0 - _time

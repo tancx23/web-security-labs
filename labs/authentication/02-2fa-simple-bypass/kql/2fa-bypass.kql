@@ -1,0 +1,10 @@
+WebLogs
+| where UrlPath in ("/login", "/login2", "/my-account")
+| summarize LoginPosts = countif(UrlPath == "/login" and HttpMethod == "POST"),
+            MfaPosts = countif(UrlPath == "/login2" and HttpMethod == "POST"),
+            AccountViews = countif(UrlPath == "/my-account" and StatusCode == 200),
+            Paths = make_set(UrlPath)
+            by SessionId, SrcIp
+| where LoginPosts > 0 and AccountViews > 0 and MfaPosts == 0
+| extend Pattern = "2fa_bypass_direct_account_access"
+| project SrcIp, SessionId, LoginPosts, MfaPosts, AccountViews, Paths, Pattern

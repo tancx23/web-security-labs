@@ -164,5 +164,6 @@ AUTH-01 minh họa việc dò tên đăng nhập qua thông báo lỗi và độ
 
 | Mã | Phát hiện | Tóm tắt | Kỹ thuật |
 | --- | --- | --- | --- |
+| **AUTH-02** | Đổi trực tiếp URL sang `/my-account` sau `POST /login` giúp bỏ qua bước 2FA tại `/login2` của `carlos`. | [Tóm tắt](labs/authentication/02-2fa-simple-bypass/summary.vi.md) | [Báo cáo](labs/authentication/02-2fa-simple-bypass/README.vi.md) |
 | **AUTH-01** | `POST /login` trả về `Incorrect password` (3354 byte) cho user `ao` so với `Invalid username` (3352 byte), dẫn tới dò trúng mật khẩu `abc123`. | [Tóm tắt](labs/authentication/01-username-enumeration-via-different-responses/summary.vi.md) | [Báo cáo](labs/authentication/01-username-enumeration-via-different-responses/README.vi.md) |
 
