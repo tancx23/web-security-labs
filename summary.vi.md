@@ -2,7 +2,7 @@
 
 [English](README.en.md) | **Tiếng Việt** · [Trang chính](README.vi.md) · [32 chủ đề](README.vi.md#danh-mục-chủ-đề)
 
-**17 báo cáo** · [Cross-site scripting (1)](#cross-site-scripting) · [Access Control (10)](#access-control) · [Path Traversal (6)](#path-traversal)
+**18 báo cáo** · [Cross-site scripting (2)](#cross-site-scripting) · [Access Control (10)](#access-control) · [Path Traversal (6)](#path-traversal)
 
 Mỗi mục liên kết đến bản tóm tắt tác động và báo cáo kỹ thuật có bằng chứng, hướng khắc phục và phân tích SOC.
 
@@ -10,6 +10,7 @@ Mỗi mục liên kết đến bản tóm tắt tác động và báo cáo kỹ 
 
 | Mã | Phát hiện | Tóm tắt | Kỹ thuật |
 | --- | --- | --- | --- |
+| **XSS-02** | Trình duyệt thực thi JavaScript khi trang blog hiển thị từ khóa bằng `innerHTML`. | [Tóm tắt](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/summary.vi.md) | [Báo cáo](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/README.vi.md) |
 | **XSS-01** | Trình duyệt thực thi JavaScript khi chức năng theo dõi tìm kiếm xử lý từ khóa dưới dạng HTML. | [Tóm tắt](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/summary.vi.md) | [Báo cáo](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/README.vi.md) |
 
 ## Access Control
@@ -44,7 +45,7 @@ Cả sáu bài đều ghi nhận dữ liệu tài khoản Linux trong response c
 
 ## Ưu tiên khắc phục
 
-- **Cross-site scripting** · Tạo ảnh tracking bằng API của DOM và đặt giá trị từ khóa bằng `URLSearchParams.set()`.
+- **Cross-site scripting** · Dùng `textContent` cho từ khóa trong tiêu đề. Tạo ảnh tracking bằng API của DOM và đặt giá trị từ khóa bằng `URLSearchParams.set()`.
 - **Access Control** · Kiểm tra quyền của người dùng đối với từng tài nguyên và thao tác trên máy chủ. Giới hạn các trường hồ sơ được phép cập nhật.
 - **Path Traversal** · Giới hạn quyền đọc trong thư mục ảnh và xác minh đường dẫn cuối cùng trước khi mở tệp.
 

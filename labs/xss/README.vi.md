@@ -2,6 +2,14 @@
 
 [English](README.md) | **Tiếng Việt** · [Trang chính](../../README.vi.md) · [Tất cả báo cáo](../../summary.vi.md)
 
+## XSS-02 · DOM XSS khi hiển thị từ khóa bằng `innerHTML`
+
+Trong tiêu đề kết quả, từ khóa tìm kiếm trở thành một phần tử HTML. Hai ảnh từ Firefox cho thấy sự khác biệt giữa thay đổi cấu trúc DOM và thực thi JavaScript. Báo cáo đề xuất dùng `textContent` để hiển thị nguyên văn từ khóa.
+
+[Báo cáo kỹ thuật](02-dom-xss-in-innerhtml-sink-using-source-location-search/README.vi.md) · [Tóm tắt](02-dom-xss-in-innerhtml-sink-using-source-location-search/summary.vi.md) · [Bằng chứng](02-dom-xss-in-innerhtml-sink-using-source-location-search/evidence/) · [SPL](02-dom-xss-in-innerhtml-sink-using-source-location-search/spl/search-review.spl) · [KQL](02-dom-xss-in-innerhtml-sink-using-source-location-search/kql/search-review.kql)
+
+[Xem phân tích trong Firefox DevTools](02-dom-xss-in-innerhtml-sink-using-source-location-search/README.vi.md#3-phân-tích-kỹ-thuật-và-bằng-chứng)
+
 ## XSS-01 · DOM XSS trong chức năng theo dõi từ khóa tìm kiếm
 
 Chức năng theo dõi tìm kiếm ghép từ khóa từ `location.search` vào chuỗi HTML rồi chuyển cho `document.write()`. Hai ảnh trong Chrome DevTools cho thấy cấu trúc DOM thay đổi và trình duyệt thực thi JavaScript. Báo cáo giải thích vì sao chỉ dựa vào HTTP status thì chưa thể xác nhận việc thực thi.

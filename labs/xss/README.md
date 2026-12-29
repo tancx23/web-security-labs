@@ -2,6 +2,14 @@
 
 **English** | [Tiếng Việt](README.vi.md) · [Home](../../README.md) · [All reports](../../README.en.md)
 
+## XSS-02 · DOM XSS in `innerHTML` sink using source `location.search`
+
+The blog rendered the search term as an HTML element in the results heading. Two Firefox captures distinguish a change in DOM structure from JavaScript execution. The report shows how to display the term as text with `textContent`.
+
+[Technical report](02-dom-xss-in-innerhtml-sink-using-source-location-search/README.md) · [Executive summary](02-dom-xss-in-innerhtml-sink-using-source-location-search/README.en.md) · [Evidence](02-dom-xss-in-innerhtml-sink-using-source-location-search/evidence/) · [SPL](02-dom-xss-in-innerhtml-sink-using-source-location-search/spl/search-review.spl) · [KQL](02-dom-xss-in-innerhtml-sink-using-source-location-search/kql/search-review.kql)
+
+[Review the Firefox DevTools captures](02-dom-xss-in-innerhtml-sink-using-source-location-search/README.md#3-technical-analysis-and-evidence)
+
 ## XSS-01 · DOM XSS in `document.write` sink using source `location.search`
 
 The search tracker passed a term from `location.search` to `document.write()` as part of an HTML string. Two Chrome DevTools captures show how the DOM changed and confirm JavaScript execution. The report explains why HTTP status alone cannot establish what ran in the browser.

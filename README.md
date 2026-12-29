@@ -2,13 +2,19 @@
 
 **English** | [Tiếng Việt](README.vi.md)
 
-**[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · Chrome DevTools · SOC
+**[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · Chrome DevTools · Firefox DevTools · SOC
 
 These PortSwigger Web Security Academy reports examine HTTP requests, responses and browser behavior. Each report describes the impact, recommends a fix and identifies the evidence a SOC analyst would need to verify a similar incident.
 
-[All 17 summaries](README.en.md) · [Cross-site scripting](#cross-site-scripting-reports) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
+[All 18 summaries](README.en.md) · [Cross-site scripting](#cross-site-scripting-reports) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
 
 ## Cross-site scripting reports
+
+### XSS-02 · DOM XSS in `innerHTML` sink using source `location.search`
+
+The blog rendered the search term as an HTML element in the results heading. Two Firefox captures distinguish a change in DOM structure from JavaScript execution. The report shows how to display the term as text with `textContent`.
+
+[Technical report](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/README.md) · [Executive summary](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/README.en.md) · [Evidence](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/evidence/) · [SPL](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/spl/search-review.spl) · [KQL](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/kql/search-review.kql)
 
 ### XSS-01 · DOM XSS in `document.write` sink using source `location.search`
 
@@ -118,7 +124,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The 17 reports span three categories — Cross-site scripting (1), Access Control (10) and Path Traversal (6).
+The study plan covers 32 topics. The 18 reports span three categories — Cross-site scripting (2), Access Control (10) and Path Traversal (6).
 
 ### Server-side (14)
 
