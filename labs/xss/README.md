@@ -2,6 +2,14 @@
 
 **English** | [Tiếng Việt](README.vi.md) · [Home](../../README.md) · [All reports](../../README.en.md)
 
+## XSS-04 · DOM XSS in jQuery selector sink using a hashchange event
+
+The home page uses the URL fragment to scroll to a post. The report examines how jQuery handles the title, what Firefox displayed and why analysts need browser events to verify the behavior.
+
+[Technical report](04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.md) · [Executive summary](04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.en.md) · [Evidence](04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/evidence/) · [SPL](04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/spl/fragment-print-review.spl) · [KQL](04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/kql/fragment-print-review.kql)
+
+[Review the Firefox DevTools captures](04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.md#3-technical-analysis-and-evidence)
+
 ## XSS-03 · DOM XSS in jQuery anchor `href` attribute sink using `location.search` source
 
 The feedback page takes its **Back** link destination from `returnPath`. The report compares the browser’s link preview with the live `href` attribute and explains the risk of accepting an unchecked URL scheme.

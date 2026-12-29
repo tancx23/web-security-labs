@@ -6,9 +6,15 @@
 
 These PortSwigger Web Security Academy reports examine HTTP requests, responses and browser behavior. Each report describes the impact, recommends a fix and identifies the evidence a SOC analyst would need to verify a similar incident.
 
-[All 19 summaries](README.en.md) · [Cross-site scripting](#cross-site-scripting-reports) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
+[All 20 summaries](README.en.md) · [Cross-site scripting](#cross-site-scripting-reports) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
 
 ## Cross-site scripting reports
+
+### XSS-04 · DOM XSS in jQuery selector sink using a hashchange event
+
+The home page uses the URL fragment to scroll to a post. The report examines how jQuery handles the title, what Firefox displayed and why analysts need browser events to verify the behavior.
+
+[Technical report](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.md) · [Executive summary](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.en.md) · [Evidence](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/evidence/) · [SPL](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/spl/fragment-print-review.spl) · [KQL](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/kql/fragment-print-review.kql)
 
 ### XSS-03 · DOM XSS in jQuery anchor `href` attribute sink using `location.search` source
 
@@ -130,7 +136,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The 19 reports span three categories — Cross-site scripting (3), Access Control (10) and Path Traversal (6).
+The study plan covers 32 topics. The 20 reports span three categories — Cross-site scripting (4), Access Control (10) and Path Traversal (6).
 
 ### Server-side (14)
 

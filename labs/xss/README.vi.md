@@ -2,6 +2,14 @@
 
 [English](README.md) | **Tiếng Việt** · [Trang chính](../../README.vi.md) · [Tất cả báo cáo](../../summary.vi.md)
 
+## XSS-04 · DOM XSS trong jQuery selector khi xử lý sự kiện `hashchange`
+
+Trang chủ dùng URL fragment để cuộn đến bài viết. Báo cáo phân tích cách jQuery xử lý tiêu đề, kết quả trên Firefox và lý do SOC cần thêm dữ liệu trình duyệt để xác minh sự kiện.
+
+[Báo cáo kỹ thuật](04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.vi.md) · [Tóm tắt](04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/summary.vi.md) · [Bằng chứng](04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/evidence/) · [SPL](04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/spl/fragment-print-review.spl) · [KQL](04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/kql/fragment-print-review.kql)
+
+[Xem phân tích trong Firefox DevTools](04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.vi.md#3-phân-tích-kỹ-thuật-và-bằng-chứng)
+
 ## XSS-03 · DOM XSS trong thuộc tính `href` của liên kết Back
 
 Liên kết **Back** trên trang **Submit feedback** nhận đích từ tham số `returnPath`. Báo cáo đối chiếu địa chỉ xem trước với thuộc tính `href` trong DOM và phân tích rủi ro khi ứng dụng không kiểm tra giao thức của URL.

@@ -1,0 +1,11 @@
+index=browser_events earliest=-24h event_name IN ("hashchange","beforeprint")
+| where isnotnull(site) AND isnotnull(view_id)
+| fields _time site view_id event_name
+| sort 0 + _time
+| eval changed_at=if(event_name=="hashchange",_time,null())
+| streamstats current=f last(changed_at) AS last_change BY site view_id
+| where event_name=="beforeprint" AND isnotnull(last_change)
+| eval delay_s=_time-last_change
+| where delay_s>0 AND delay_s<=5
+| eval delay_s=round(delay_s,3)
+| table _time site view_id delay_s

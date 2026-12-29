@@ -6,9 +6,15 @@
 
 Các báo cáo phân tích request, response và hành vi của trình duyệt trong các bài lab của PortSwigger. Mỗi bài trình bày tác động, cách khắc phục và dữ liệu SOC cần để xác minh sự cố tương tự.
 
-[Tổng hợp 19 báo cáo](summary.vi.md) · [Cross-site scripting](#báo-cáo-cross-site-scripting) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
+[Tổng hợp 20 báo cáo](summary.vi.md) · [Cross-site scripting](#báo-cáo-cross-site-scripting) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
 
 ## Báo cáo Cross-site scripting
+
+### XSS-04 · DOM XSS trong jQuery selector khi xử lý sự kiện `hashchange`
+
+Trang chủ dùng URL fragment để cuộn đến bài viết. Báo cáo phân tích cách jQuery xử lý tiêu đề, kết quả trên Firefox và lý do SOC cần thêm dữ liệu trình duyệt để xác minh sự kiện.
+
+[Báo cáo kỹ thuật](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.vi.md) · [Tóm tắt](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/summary.vi.md) · [Bằng chứng](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/evidence/) · [SPL](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/spl/fragment-print-review.spl) · [KQL](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/kql/fragment-print-review.kql)
 
 ### XSS-03 · DOM XSS trong thuộc tính `href` của liên kết Back
 
@@ -130,7 +136,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Kế hoạch học tập gồm 32 chủ đề. Trong đó, 19 báo cáo thuộc 3 nhóm là Cross-site scripting (3), Access Control (10) và Path Traversal (6).
+Kế hoạch học tập gồm 32 chủ đề. Trong đó, 20 báo cáo thuộc 3 nhóm là Cross-site scripting (4), Access Control (10) và Path Traversal (6).
 
 ### Phía máy chủ (14)
 

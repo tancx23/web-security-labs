@@ -1,0 +1,18 @@
+let events = BrowserEvents_CL
+    | where TimeGenerated >= ago(24h)
+    | where event_name in ("hashchange", "beforeprint")
+    | where isnotempty(site) and isnotempty(view_id)
+    | project site, view_id, event_name, TimeGenerated;
+events
+| where event_name == "beforeprint"
+| project site, view_id, print_time = TimeGenerated
+| join kind=inner (
+    events
+    | where event_name == "hashchange"
+    | project site, view_id, change_time = TimeGenerated
+) on site, view_id
+| where change_time < print_time and change_time >= print_time - 5s
+| summarize last_change = max(change_time) by site, view_id, print_time
+| extend delay_s = round((print_time - last_change) / 1s, 3)
+| project print_time, site, view_id, delay_s
+| order by print_time asc
