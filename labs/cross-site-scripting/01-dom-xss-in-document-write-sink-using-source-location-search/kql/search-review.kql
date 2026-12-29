@@ -1,0 +1,11 @@
+CommonSecurityLog
+| where TimeGenerated >= ago(24h)
+| extend raw_term = extract(@"[?&]search=([^&#]*)", 1, RequestURL)
+| where isnotempty(raw_term)
+| extend term = tolower(url_decode(replace_string(raw_term, "+", " ")))
+| where term matches regex @"<\s*[a-z][a-z0-9:-]*([\s/>]|$)"
+    and term matches regex @"[\s/]on[a-z]+\s*="
+| extend site = tostring(parse_url(RequestURL).Host)
+| summarize requests = count(), first_seen = min(TimeGenerated), last_seen = max(TimeGenerated),
+    actions = make_set(DeviceAction, 10) by SourceIP, site
+| order by requests desc
