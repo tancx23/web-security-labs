@@ -6,9 +6,15 @@
 
 Các báo cáo phân tích request, response và hành vi của trình duyệt trong các bài lab của PortSwigger. Mỗi bài trình bày tác động, cách khắc phục và dữ liệu SOC cần để xác minh sự cố tương tự.
 
-[Tổng hợp 18 báo cáo](summary.vi.md) · [Cross-site scripting](#báo-cáo-cross-site-scripting) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
+[Tổng hợp 19 báo cáo](summary.vi.md) · [Cross-site scripting](#báo-cáo-cross-site-scripting) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
 
 ## Báo cáo Cross-site scripting
+
+### XSS-03 · DOM XSS trong thuộc tính `href` của liên kết Back
+
+Liên kết **Back** trên trang **Submit feedback** nhận đích từ tham số `returnPath`. Báo cáo đối chiếu địa chỉ xem trước với thuộc tính `href` trong DOM và phân tích rủi ro khi ứng dụng không kiểm tra giao thức của URL.
+
+[Báo cáo kỹ thuật](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.vi.md) · [Tóm tắt](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/summary.vi.md) · [Bằng chứng](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/evidence/) · [SPL](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/spl/return-path-review.spl) · [KQL](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/kql/return-path-review.kql)
 
 ### XSS-02 · DOM XSS khi hiển thị từ khóa bằng `innerHTML`
 
@@ -124,7 +130,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Kế hoạch học tập gồm 32 chủ đề. Trong đó, 18 báo cáo thuộc 3 nhóm là Cross-site scripting (2), Access Control (10) và Path Traversal (6).
+Kế hoạch học tập gồm 32 chủ đề. Trong đó, 19 báo cáo thuộc 3 nhóm là Cross-site scripting (3), Access Control (10) và Path Traversal (6).
 
 ### Phía máy chủ (14)
 

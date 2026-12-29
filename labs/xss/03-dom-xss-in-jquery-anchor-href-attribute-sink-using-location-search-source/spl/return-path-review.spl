@@ -1,0 +1,13 @@
+index=web earliest=-24h
+| eval request_url=coalesce(url,uri,request_uri), client=coalesce(src_ip,src,clientip,"unknown"), site=coalesce(http_host,dest,host,"unknown")
+| where match(request_url,"(?i)^(?:https?://[^/?#]+)?/feedback[?]")
+| rex field=request_url "[?&]returnPath=(?<raw_path>[^&#]*)"
+| where isnotnull(raw_path)
+| eval target=lower(trim(urldecode(replace(raw_path,"[+]"," "))))
+| eval signal=case(match(target,"^https?://"),"web_url",match(target,"^//"),"network_path",match(target,"^[a-z][a-z0-9+.-]*:"),"other_scheme")
+| where isnotnull(signal)
+| rex field=target "^(?:https?:)?//(?<authority>[^/?#]+)"
+| eval dest_host=replace(authority,"^.*@","")
+| stats count AS requests min(_time) AS first_seen max(_time) AS last_seen values(dest_host) AS destinations values(status) AS http_status BY site client signal
+| convert ctime(first_seen) ctime(last_seen)
+| sort - requests

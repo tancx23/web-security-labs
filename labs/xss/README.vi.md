@@ -2,6 +2,14 @@
 
 [English](README.md) | **Tiếng Việt** · [Trang chính](../../README.vi.md) · [Tất cả báo cáo](../../summary.vi.md)
 
+## XSS-03 · DOM XSS trong thuộc tính `href` của liên kết Back
+
+Liên kết **Back** trên trang **Submit feedback** nhận đích từ tham số `returnPath`. Báo cáo đối chiếu địa chỉ xem trước với thuộc tính `href` trong DOM và phân tích rủi ro khi ứng dụng không kiểm tra giao thức của URL.
+
+[Báo cáo kỹ thuật](03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.vi.md) · [Tóm tắt](03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/summary.vi.md) · [Bằng chứng](03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/evidence/) · [SPL](03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/spl/return-path-review.spl) · [KQL](03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/kql/return-path-review.kql)
+
+[Xem phân tích trong Chrome DevTools](03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.vi.md#3-phân-tích-kỹ-thuật-và-bằng-chứng)
+
 ## XSS-02 · DOM XSS khi hiển thị từ khóa bằng `innerHTML`
 
 Trong tiêu đề kết quả, từ khóa tìm kiếm trở thành một phần tử HTML. Hai ảnh từ Firefox cho thấy sự khác biệt giữa thay đổi cấu trúc DOM và thực thi JavaScript. Báo cáo đề xuất dùng `textContent` để hiển thị nguyên văn từ khóa.

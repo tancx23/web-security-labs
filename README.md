@@ -6,9 +6,15 @@
 
 These PortSwigger Web Security Academy reports examine HTTP requests, responses and browser behavior. Each report describes the impact, recommends a fix and identifies the evidence a SOC analyst would need to verify a similar incident.
 
-[All 18 summaries](README.en.md) · [Cross-site scripting](#cross-site-scripting-reports) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
+[All 19 summaries](README.en.md) · [Cross-site scripting](#cross-site-scripting-reports) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
 
 ## Cross-site scripting reports
+
+### XSS-03 · DOM XSS in jQuery anchor `href` attribute sink using `location.search` source
+
+The feedback page takes its **Back** link destination from `returnPath`. The report compares the browser’s link preview with the live `href` attribute and explains the risk of accepting an unchecked URL scheme.
+
+[Technical report](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.md) · [Executive summary](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.en.md) · [Evidence](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/evidence/) · [SPL](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/spl/return-path-review.spl) · [KQL](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/kql/return-path-review.kql)
 
 ### XSS-02 · DOM XSS in `innerHTML` sink using source `location.search`
 
@@ -124,7 +130,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The 18 reports span three categories — Cross-site scripting (2), Access Control (10) and Path Traversal (6).
+The study plan covers 32 topics. The 19 reports span three categories — Cross-site scripting (3), Access Control (10) and Path Traversal (6).
 
 ### Server-side (14)
 

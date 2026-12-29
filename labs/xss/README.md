@@ -2,6 +2,14 @@
 
 **English** | [Tiếng Việt](README.vi.md) · [Home](../../README.md) · [All reports](../../README.en.md)
 
+## XSS-03 · DOM XSS in jQuery anchor `href` attribute sink using `location.search` source
+
+The feedback page takes its **Back** link destination from `returnPath`. The report compares the browser’s link preview with the live `href` attribute and explains the risk of accepting an unchecked URL scheme.
+
+[Technical report](03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.md) · [Executive summary](03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.en.md) · [Evidence](03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/evidence/) · [SPL](03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/spl/return-path-review.spl) · [KQL](03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/kql/return-path-review.kql)
+
+[Review the Chrome DevTools captures](03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.md#3-technical-analysis-and-evidence)
+
 ## XSS-02 · DOM XSS in `innerHTML` sink using source `location.search`
 
 The blog rendered the search term as an HTML element in the results heading. Two Firefox captures distinguish a change in DOM structure from JavaScript execution. The report shows how to display the term as text with `textContent`.

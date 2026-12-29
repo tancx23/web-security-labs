@@ -1,0 +1,16 @@
+CommonSecurityLog
+| where TimeGenerated >= ago(24h)
+| where RequestURL matches regex @"(?i)^https?://[^/?#]+/feedback[?]"
+| extend raw_path = extract(@"[?&]returnPath=([^&#]*)", 1, RequestURL)
+| where isnotempty(raw_path)
+| extend target = tolower(trim(@"\s+", url_decode(replace_string(raw_path, "+", " "))))
+| extend signal = case(target matches regex @"^https?://", "web_url",
+                       target startswith "//", "network_path",
+                       target matches regex @"^[a-z][a-z0-9+.-]*:", "other_scheme", "")
+| where isnotempty(signal)
+| extend site = tostring(parse_url(RequestURL).Host),
+         dest_host = replace_regex(extract(@"^(?:https?:)?//([^/?#]+)", 1, target), @"^.*@", "")
+| summarize requests = count(), first_seen = min(TimeGenerated), last_seen = max(TimeGenerated),
+    destinations = make_set_if(dest_host, isnotempty(dest_host), 20),
+    actions = make_set(DeviceAction, 10) by site, SourceIP, signal
+| order by requests desc

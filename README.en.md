@@ -2,7 +2,7 @@
 
 **English** | [Tiếng Việt](summary.vi.md) · [Home](README.md) · [32 topics](README.md#topic-index)
 
-**18 reports** · [Cross-site scripting (2)](#cross-site-scripting) · [Access Control (10)](#access-control) · [Path Traversal (6)](#path-traversal)
+**19 reports** · [Cross-site scripting (3)](#cross-site-scripting) · [Access Control (10)](#access-control) · [Path Traversal (6)](#path-traversal)
 
 Each entry links to an impact summary and a technical report with evidence, remediation and SOC analysis.
 
@@ -10,6 +10,7 @@ Each entry links to an impact summary and a technical report with evidence, reme
 
 | ID | Finding | Summary | Technical report |
 | --- | --- | --- | --- |
+| **XSS-03** | The **Back** link accepted an external address and a URL capable of running JavaScript. | [Summary](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.en.md) | [Report](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.md) |
 | **XSS-02** | The browser executed JavaScript when the blog rendered the search term with `innerHTML`. | [Summary](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/README.en.md) | [Report](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/README.md) |
 | **XSS-01** | The browser executed JavaScript when the search tracker treated a search term as HTML. | [Summary](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/README.en.md) | [Report](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/README.md) |
 
@@ -45,7 +46,7 @@ All six reports document Linux account records in image service responses. To es
 
 ## Remediation priorities
 
-- **Cross-site scripting** · Render the term in the results heading with `textContent`. Create the tracking image with DOM APIs and set the search term with `URLSearchParams.set()`.
+- **Cross-site scripting** · Restrict the Back link to approved internal destinations. Render the term in the results heading with `textContent`. Create the tracking image with DOM APIs and set the search term with `URLSearchParams.set()`.
 - **Access Control** · Enforce permissions on the server for each resource and operation. Restrict which profile fields users can update.
 - **Path Traversal** · Restrict file access to the image directory and validate the resolved path before opening a file.
 
