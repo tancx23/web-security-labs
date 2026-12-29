@@ -12,6 +12,7 @@ AUTH-01 demonstrates username enumeration via distinct login error messages and 
 
 | ID | Finding | Summary | Technical report |
 | --- | --- | --- | --- |
+| **AUTH-03** | Empty `temp-forgot-password-token` allowed resetting `carlos`'s password to `11111` via `username` parameter. | [Summary](labs/authentication/03-password-reset-broken-logic/README.en.md) | [Report](labs/authentication/03-password-reset-broken-logic/README.md) |
 | **AUTH-02** | Direct navigation to `/my-account` after `POST /login` bypassed `/login2` 2FA verification for `carlos`. | [Summary](labs/authentication/02-2fa-simple-bypass/README.en.md) | [Report](labs/authentication/02-2fa-simple-bypass/README.md) |
 | **AUTH-01** | `POST /login` returned `Incorrect password` (3354 bytes) for valid user `ao` vs `Invalid username` (3352 bytes), enabling brute-force of `abc123`. | [Summary](labs/authentication/01-username-enumeration-via-different-responses/README.en.md) | [Report](labs/authentication/01-username-enumeration-via-different-responses/README.md) |
 
