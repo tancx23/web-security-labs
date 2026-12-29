@@ -1,0 +1,8 @@
+index=browser_events earliest=-24h latest=now event_name="unexpected_attribute" element_name="search"
+| where event_name=="unexpected_attribute" AND element_name=="search" AND len(site)>0 AND len(view_id)>0
+| eval attribute_name=lower(attribute_name)
+| where match(attribute_name,"^on[a-z]+$")
+| stats count AS observations min(_time) AS first_seen max(_time) AS last_seen BY site view_id attribute_name
+| sort 0 - last_seen
+| convert ctime(first_seen) ctime(last_seen)
+| table site view_id attribute_name observations first_seen last_seen

@@ -6,9 +6,15 @@
 
 Các báo cáo phân tích request, response và hành vi của trình duyệt trong các bài lab của PortSwigger. Mỗi bài trình bày tác động, cách khắc phục và dữ liệu SOC cần để xác minh sự cố tương tự.
 
-[Tổng hợp 20 báo cáo](summary.vi.md) · [Cross-site scripting](#báo-cáo-cross-site-scripting) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
+[Tổng hợp 21 báo cáo](summary.vi.md) · [Cross-site scripting](#báo-cáo-cross-site-scripting) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
 
 ## Báo cáo Cross-site scripting
+
+### XSS-05 · Reflected XSS trong thuộc tính HTML khi ứng dụng đã mã hóa dấu `<` và `>`
+
+Trang blog hiển thị từ khóa ở cả tiêu đề kết quả và ô tìm kiếm. Hai ảnh Firefox DevTools cho thấy thuộc tính của ô tìm kiếm thay đổi và trình duyệt thực thi JavaScript khi con trỏ đi vào ô.
+
+[Báo cáo kỹ thuật](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.vi.md) · [Tóm tắt](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/summary.vi.md) · [Bằng chứng](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/evidence/) · [SPL](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/spl/search-attribute-review.spl) · [KQL](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/kql/search-attribute-review.kql)
 
 ### XSS-04 · DOM XSS trong jQuery selector khi xử lý sự kiện `hashchange`
 
@@ -136,7 +142,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Kế hoạch học tập gồm 32 chủ đề. Trong đó, 20 báo cáo thuộc 3 nhóm là Cross-site scripting (4), Access Control (10) và Path Traversal (6).
+Kế hoạch học tập gồm 32 chủ đề. Trong đó, 21 báo cáo thuộc 3 nhóm là Cross-site scripting (5), Access Control (10) và Path Traversal (6).
 
 ### Phía máy chủ (14)
 

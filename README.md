@@ -6,9 +6,15 @@
 
 These PortSwigger Web Security Academy reports examine HTTP requests, responses and browser behavior. Each report describes the impact, recommends a fix and identifies the evidence a SOC analyst would need to verify a similar incident.
 
-[All 20 summaries](README.en.md) · [Cross-site scripting](#cross-site-scripting-reports) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
+[All 21 summaries](README.en.md) · [Cross-site scripting](#cross-site-scripting-reports) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
 
 ## Cross-site scripting reports
+
+### XSS-05 · Reflected XSS into attribute with angle brackets HTML-encoded
+
+The blog displays the search term in both the results heading and the search field. Two Firefox captures show how the field’s attributes changed and confirm JavaScript execution when the pointer entered the field.
+
+[Technical report](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.md) · [Executive summary](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.en.md) · [Evidence](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/evidence/) · [SPL](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/spl/search-attribute-review.spl) · [KQL](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/kql/search-attribute-review.kql)
 
 ### XSS-04 · DOM XSS in jQuery selector sink using a hashchange event
 
@@ -136,7 +142,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The 20 reports span three categories — Cross-site scripting (4), Access Control (10) and Path Traversal (6).
+The study plan covers 32 topics. The 21 reports span three categories — Cross-site scripting (5), Access Control (10) and Path Traversal (6).
 
 ### Server-side (14)
 

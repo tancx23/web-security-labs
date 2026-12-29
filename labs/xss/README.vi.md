@@ -2,6 +2,14 @@
 
 [English](README.md) | **Tiếng Việt** · [Trang chính](../../README.vi.md) · [Tất cả báo cáo](../../summary.vi.md)
 
+## XSS-05 · Reflected XSS trong thuộc tính HTML khi ứng dụng đã mã hóa dấu `<` và `>`
+
+Trang blog hiển thị từ khóa ở cả tiêu đề kết quả và ô tìm kiếm. Hai ảnh Firefox DevTools cho thấy thuộc tính của ô tìm kiếm thay đổi và trình duyệt thực thi JavaScript khi con trỏ đi vào ô.
+
+[Báo cáo kỹ thuật](05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.vi.md) · [Tóm tắt](05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/summary.vi.md) · [Bằng chứng](05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/evidence/) · [SPL](05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/spl/search-attribute-review.spl) · [KQL](05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/kql/search-attribute-review.kql)
+
+[Xem phân tích trong Firefox DevTools](05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.vi.md#3-phân-tích-kỹ-thuật-và-bằng-chứng)
+
 ## XSS-04 · DOM XSS trong jQuery selector khi xử lý sự kiện `hashchange`
 
 Trang chủ dùng URL fragment để cuộn đến bài viết. Báo cáo phân tích cách jQuery xử lý tiêu đề, kết quả trên Firefox và lý do SOC cần thêm dữ liệu trình duyệt để xác minh sự kiện.

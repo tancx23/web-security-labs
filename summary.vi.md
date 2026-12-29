@@ -2,7 +2,7 @@
 
 [English](README.en.md) | **Tiếng Việt** · [Trang chính](README.vi.md) · [32 chủ đề](README.vi.md#danh-mục-chủ-đề)
 
-**20 báo cáo** · [Cross-site scripting (4)](#cross-site-scripting) · [Access Control (10)](#access-control) · [Path Traversal (6)](#path-traversal)
+**21 báo cáo** · [Cross-site scripting (5)](#cross-site-scripting) · [Access Control (10)](#access-control) · [Path Traversal (6)](#path-traversal)
 
 Mỗi mục liên kết đến bản tóm tắt tác động và báo cáo kỹ thuật có bằng chứng, hướng khắc phục và phân tích SOC.
 
@@ -10,6 +10,7 @@ Mỗi mục liên kết đến bản tóm tắt tác động và báo cáo kỹ 
 
 | Mã | Phát hiện | Tóm tắt | Kỹ thuật |
 | --- | --- | --- | --- |
+| **XSS-05** | Firefox thực thi JavaScript khi con trỏ đi vào ô tìm kiếm có thêm một thuộc tính xử lý sự kiện. | [Tóm tắt](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/summary.vi.md) | [Báo cáo](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.vi.md) |
 | **XSS-04** | Chức năng tự cuộn đến bài viết xử lý dữ liệu từ URL như một phần của jQuery selector, dẫn đến DOM XSS. | [Tóm tắt](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/summary.vi.md) | [Báo cáo](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.vi.md) |
 | **XSS-03** | Liên kết **Back** chấp nhận URL ngoài website và URL có thể thực thi JavaScript. | [Tóm tắt](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/summary.vi.md) | [Báo cáo](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.vi.md) |
 | **XSS-02** | Trình duyệt thực thi JavaScript khi trang blog hiển thị từ khóa bằng `innerHTML`. | [Tóm tắt](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/summary.vi.md) | [Báo cáo](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/README.vi.md) |
@@ -47,7 +48,7 @@ Cả sáu bài đều ghi nhận dữ liệu tài khoản Linux trong response c
 
 ## Ưu tiên khắc phục
 
-- **Cross-site scripting** · Dùng selector cố định khi tìm tiêu đề. Giới hạn liên kết Back ở các đích nội bộ đã phê duyệt. Dùng `textContent` cho từ khóa trong tiêu đề. Tạo ảnh tracking bằng API của DOM và đặt giá trị từ khóa bằng `URLSearchParams.set()`.
+- **Cross-site scripting** · Mã hóa từ khóa theo ngữ cảnh thuộc tính HTML khi hiển thị lại trong ô tìm kiếm. Dùng selector cố định khi tìm tiêu đề. Giới hạn liên kết Back ở các đích nội bộ đã phê duyệt. Dùng `textContent` cho từ khóa trong tiêu đề. Tạo ảnh tracking bằng API của DOM và đặt giá trị từ khóa bằng `URLSearchParams.set()`.
 - **Access Control** · Kiểm tra quyền của người dùng đối với từng tài nguyên và thao tác trên máy chủ. Giới hạn các trường hồ sơ được phép cập nhật.
 - **Path Traversal** · Giới hạn quyền đọc trong thư mục ảnh và xác minh đường dẫn cuối cùng trước khi mở tệp.
 

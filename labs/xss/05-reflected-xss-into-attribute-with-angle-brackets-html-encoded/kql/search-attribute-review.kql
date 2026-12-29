@@ -1,0 +1,9 @@
+BrowserEvents_CL
+| where TimeGenerated >= ago(24h) and TimeGenerated < now()
+| where event_name == "unexpected_attribute" and element_name == "search"
+| where isnotempty(site) and isnotempty(view_id)
+| extend attribute_name = tolower(attribute_name)
+| where attribute_name matches regex @"^on[a-z]+$"
+| summarize observations = count(), first_seen = min(TimeGenerated), last_seen = max(TimeGenerated) by site, view_id, attribute_name
+| order by last_seen desc
+| project site, view_id, attribute_name, observations, first_seen, last_seen

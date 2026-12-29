@@ -2,6 +2,14 @@
 
 **English** | [Tiếng Việt](README.vi.md) · [Home](../../README.md) · [All reports](../../README.en.md)
 
+## XSS-05 · Reflected XSS into attribute with angle brackets HTML-encoded
+
+The blog displays the search term in both the results heading and the search field. Two Firefox captures show how the field’s attributes changed and confirm JavaScript execution when the pointer entered the field.
+
+[Technical report](05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.md) · [Executive summary](05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.en.md) · [Evidence](05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/evidence/) · [SPL](05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/spl/search-attribute-review.spl) · [KQL](05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/kql/search-attribute-review.kql)
+
+[Review the Firefox DevTools captures](05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.md#3-technical-analysis-and-evidence)
+
 ## XSS-04 · DOM XSS in jQuery selector sink using a hashchange event
 
 The home page uses the URL fragment to scroll to a post. The report examines how jQuery handles the title, what Firefox displayed and why analysts need browser events to verify the behavior.
