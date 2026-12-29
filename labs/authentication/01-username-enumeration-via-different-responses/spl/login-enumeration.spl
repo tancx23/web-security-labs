@@ -1,0 +1,12 @@
+index=web uri_path="/login" method="POST"
+| eval user=trim(coalesce(tostring(username),""))
+| stats count as attempts, dc(user) as unique_users, count(eval(http_status=302)) as successes by src_ip
+| eval pattern=case(
+    unique_users > 10 AND successes > 0, "enum_then_success",
+    unique_users > 10, "username_enumeration",
+    attempts > 20 AND successes > 0, "brute_force_success",
+    attempts > 20, "password_brute_force",
+    true(), "normal")
+| where pattern != "normal"
+| table _time src_ip attempts unique_users successes pattern
+| sort 0 - attempts

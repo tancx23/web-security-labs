@@ -1,0 +1,13 @@
+WebLogs
+| where UrlPath == "/login" and HttpMethod == "POST"
+| extend User = trim(@"\s+", tostring(Username))
+| summarize Attempts = count(), UniqueUsers = dcount(User), Successes = countif(StatusCode == 302) by SrcIp
+| extend Pattern = case(
+    UniqueUsers > 10 and Successes > 0, "enum_then_success",
+    UniqueUsers > 10, "username_enumeration",
+    Attempts > 20 and Successes > 0, "brute_force_success",
+    Attempts > 20, "password_brute_force",
+    "normal")
+| where Pattern != "normal"
+| project SrcIp, Attempts, UniqueUsers, Successes, Pattern
+| order by Attempts desc

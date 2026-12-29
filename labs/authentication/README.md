@@ -1,11 +1,7 @@
 # Authentication
 
-[Portfolio](../../README.md) · [Report template](../../templates/report.md)
+[Home](../../README.md) · [English Summaries](../../README.en.md) · [Tóm tắt tiếng Việt](../../summary.vi.md)
 
-## Review questions
-
-When does the application verify identity? Which events explain the outcome without recording credentials?
-
-## Reports
-
-Reports for this topic appear in the file list above.
+| ID | Lab | Difficulty | Finding | Report |
+| --- | --- | --- | --- | --- |
+| **AUTH-01** | Username enumeration via different responses | Apprentice | `POST /login` exposed valid username `ao` via distinct error message & length, enabling password brute-force (`abc123`). | [EN](01-username-enumeration-via-different-responses/README.md) · [VI](01-username-enumeration-via-different-responses/README.vi.md) · [Summary EN](01-username-enumeration-via-different-responses/README.en.md) · [Summary VI](01-username-enumeration-via-different-responses/summary.vi.md) |

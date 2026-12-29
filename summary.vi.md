@@ -2,19 +2,17 @@
 
 [English](README.en.md) | **Tiếng Việt** · [Trang chính](README.vi.md) · [32 chủ đề](README.vi.md#danh-mục-chủ-đề)
 
-**21 báo cáo** · [Cross-site scripting (5)](#cross-site-scripting) · [Access Control (10)](#access-control) · [Path Traversal (6)](#path-traversal)
+**16 báo cáo** · [Access Control (10)](#access-control) · [Path Traversal (6)](#path-traversal)
 
-Mỗi mục liên kết đến bản tóm tắt tác động và báo cáo kỹ thuật có bằng chứng, hướng khắc phục và phân tích SOC.
+Các báo cáo phân tích bằng chứng HTTP từ PortSwigger Web Security Academy. Mỗi bài có bản tóm tắt tác động và báo cáo kỹ thuật kèm bằng chứng, hướng khắc phục và phân tích SOC.
 
-## Cross-site scripting
+## Authentication
+
+AUTH-01 minh họa việc dò tên đăng nhập qua thông báo lỗi và độ dài phản hồi khác nhau, sau đó dò mật khẩu tự động.
 
 | Mã | Phát hiện | Tóm tắt | Kỹ thuật |
 | --- | --- | --- | --- |
-| **XSS-05** | Firefox thực thi JavaScript khi con trỏ đi vào ô tìm kiếm có thêm một thuộc tính xử lý sự kiện. | [Tóm tắt](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/summary.vi.md) | [Báo cáo](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.vi.md) |
-| **XSS-04** | Chức năng tự cuộn đến bài viết xử lý dữ liệu từ URL như một phần của jQuery selector, dẫn đến DOM XSS. | [Tóm tắt](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/summary.vi.md) | [Báo cáo](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.vi.md) |
-| **XSS-03** | Liên kết **Back** chấp nhận URL ngoài website và URL có thể thực thi JavaScript. | [Tóm tắt](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/summary.vi.md) | [Báo cáo](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.vi.md) |
-| **XSS-02** | Trình duyệt thực thi JavaScript khi trang blog hiển thị từ khóa bằng `innerHTML`. | [Tóm tắt](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/summary.vi.md) | [Báo cáo](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/README.vi.md) |
-| **XSS-01** | Trình duyệt thực thi JavaScript khi chức năng theo dõi tìm kiếm xử lý từ khóa dưới dạng HTML. | [Tóm tắt](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/summary.vi.md) | [Báo cáo](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/README.vi.md) |
+| **AUTH-01** | `POST /login` trả về `Incorrect password` (3354 byte) cho user `ao` so với `Invalid username` (3352 byte), dẫn tới dò trúng mật khẩu `abc123`. | [Tóm tắt](labs/authentication/01-username-enumeration-via-different-responses/summary.vi.md) | [Báo cáo](labs/authentication/01-username-enumeration-via-different-responses/README.vi.md) |
 
 ## Access Control
 
@@ -48,7 +46,6 @@ Cả sáu bài đều ghi nhận dữ liệu tài khoản Linux trong response c
 
 ## Ưu tiên khắc phục
 
-- **Cross-site scripting** · Mã hóa từ khóa theo ngữ cảnh thuộc tính HTML khi hiển thị lại trong ô tìm kiếm. Dùng selector cố định khi tìm tiêu đề. Giới hạn liên kết Back ở các đích nội bộ đã phê duyệt. Dùng `textContent` cho từ khóa trong tiêu đề. Tạo ảnh tracking bằng API của DOM và đặt giá trị từ khóa bằng `URLSearchParams.set()`.
 - **Access Control** · Kiểm tra quyền của người dùng đối với từng tài nguyên và thao tác trên máy chủ. Giới hạn các trường hồ sơ được phép cập nhật.
 - **Path Traversal** · Giới hạn quyền đọc trong thư mục ảnh và xác minh đường dẫn cuối cùng trước khi mở tệp.
 

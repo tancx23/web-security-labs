@@ -2,43 +2,11 @@
 
 [English](README.md) | **Tiếng Việt**
 
-**[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · Chrome DevTools · Firefox DevTools · SOC
+**[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · SOC
 
-Các báo cáo phân tích request, response và hành vi của trình duyệt trong các bài lab của PortSwigger. Mỗi bài trình bày tác động, cách khắc phục và dữ liệu SOC cần để xác minh sự cố tương tự.
+Các báo cáo tổng hợp bằng chứng HTTP từ các bài thực hành của PortSwigger, phân tích tác động và đề xuất cách khắc phục. Mỗi báo cáo cũng nêu rõ dữ liệu SOC cần để xác minh sự cố.
 
-[Tổng hợp 21 báo cáo](summary.vi.md) · [Cross-site scripting](#báo-cáo-cross-site-scripting) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
-
-## Báo cáo Cross-site scripting
-
-### XSS-05 · Reflected XSS trong thuộc tính HTML khi ứng dụng đã mã hóa dấu `<` và `>`
-
-Trang blog hiển thị từ khóa ở cả tiêu đề kết quả và ô tìm kiếm. Hai ảnh Firefox DevTools cho thấy thuộc tính của ô tìm kiếm thay đổi và trình duyệt thực thi JavaScript khi con trỏ đi vào ô.
-
-[Báo cáo kỹ thuật](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.vi.md) · [Tóm tắt](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/summary.vi.md) · [Bằng chứng](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/evidence/) · [SPL](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/spl/search-attribute-review.spl) · [KQL](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/kql/search-attribute-review.kql)
-
-### XSS-04 · DOM XSS trong jQuery selector khi xử lý sự kiện `hashchange`
-
-Trang chủ dùng URL fragment để cuộn đến bài viết. Báo cáo phân tích cách jQuery xử lý tiêu đề, kết quả trên Firefox và lý do SOC cần thêm dữ liệu trình duyệt để xác minh sự kiện.
-
-[Báo cáo kỹ thuật](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.vi.md) · [Tóm tắt](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/summary.vi.md) · [Bằng chứng](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/evidence/) · [SPL](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/spl/fragment-print-review.spl) · [KQL](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/kql/fragment-print-review.kql)
-
-### XSS-03 · DOM XSS trong thuộc tính `href` của liên kết Back
-
-Liên kết **Back** trên trang **Submit feedback** nhận đích từ tham số `returnPath`. Báo cáo đối chiếu địa chỉ xem trước với thuộc tính `href` trong DOM và phân tích rủi ro khi ứng dụng không kiểm tra giao thức của URL.
-
-[Báo cáo kỹ thuật](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.vi.md) · [Tóm tắt](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/summary.vi.md) · [Bằng chứng](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/evidence/) · [SPL](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/spl/return-path-review.spl) · [KQL](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/kql/return-path-review.kql)
-
-### XSS-02 · DOM XSS khi hiển thị từ khóa bằng `innerHTML`
-
-Trong tiêu đề kết quả, từ khóa tìm kiếm trở thành một phần tử HTML. Hai ảnh từ Firefox cho thấy sự khác biệt giữa thay đổi cấu trúc DOM và thực thi JavaScript. Báo cáo đề xuất dùng `textContent` để hiển thị nguyên văn từ khóa.
-
-[Báo cáo kỹ thuật](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/README.vi.md) · [Tóm tắt](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/summary.vi.md) · [Bằng chứng](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/evidence/) · [SPL](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/spl/search-review.spl) · [KQL](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/kql/search-review.kql)
-
-### XSS-01 · DOM XSS trong chức năng theo dõi từ khóa tìm kiếm
-
-Chức năng theo dõi tìm kiếm ghép từ khóa từ `location.search` vào chuỗi HTML rồi chuyển cho `document.write()`. Hai ảnh trong Chrome DevTools cho thấy cấu trúc DOM thay đổi và trình duyệt thực thi JavaScript. Báo cáo giải thích vì sao chỉ dựa vào HTTP status thì chưa thể xác nhận việc thực thi.
-
-[Báo cáo kỹ thuật](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/README.vi.md) · [Tóm tắt](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/summary.vi.md) · [Bằng chứng](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/evidence/) · [SPL](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/spl/search-review.spl) · [KQL](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/kql/search-review.kql)
+[Tổng hợp 16 báo cáo](summary.vi.md) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
 
 ## Báo cáo Access Control
 
@@ -142,7 +110,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Kế hoạch học tập gồm 32 chủ đề. Trong đó, 21 báo cáo thuộc 3 nhóm là Cross-site scripting (5), Access Control (10) và Path Traversal (6).
+Kế hoạch học tập gồm 32 chủ đề. Hiện có 16 báo cáo, gồm 10 bài Access Control và 6 bài Path Traversal.
 
 ### Phía máy chủ (14)
 
@@ -163,7 +131,7 @@ Kế hoạch học tập gồm 32 chủ đề. Trong đó, 21 báo cáo thuộc 
 
 ### Phía trình duyệt (6)
 
-- [Cross-site scripting (XSS)](labs/xss/README.vi.md)
+- [Cross-site scripting (XSS)](labs/xss/)
 - [Cross-site request forgery (CSRF)](labs/csrf/)
 - [Cross-origin resource sharing (CORS)](labs/cors/)
 - [Clickjacking](labs/clickjacking/)
@@ -188,3 +156,13 @@ Kế hoạch học tập gồm 32 chủ đề. Trong đó, 21 báo cáo thuộc 
 ---
 
 [Danh mục PortSwigger](https://portswigger.net/web-security/all-topics)
+
+
+## Authentication
+
+AUTH-01 minh họa việc dò tên đăng nhập qua thông báo lỗi và độ dài phản hồi khác nhau, sau đó dò mật khẩu tự động.
+
+| Mã | Phát hiện | Tóm tắt | Kỹ thuật |
+| --- | --- | --- | --- |
+| **AUTH-01** | `POST /login` trả về `Incorrect password` (3354 byte) cho user `ao` so với `Invalid username` (3352 byte), dẫn tới dò trúng mật khẩu `abc123`. | [Tóm tắt](labs/authentication/01-username-enumeration-via-different-responses/summary.vi.md) | [Báo cáo](labs/authentication/01-username-enumeration-via-different-responses/README.vi.md) |
+

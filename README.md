@@ -2,49 +2,25 @@
 
 **English** | [Tiếng Việt](README.vi.md)
 
-**[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · Chrome DevTools · Firefox DevTools · SOC
+**[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · SOC
 
-These PortSwigger Web Security Academy reports examine HTTP requests, responses and browser behavior. Each report describes the impact, recommends a fix and identifies the evidence a SOC analyst would need to verify a similar incident.
+These reports analyze HTTP evidence from PortSwigger training labs, assess impact and recommend fixes. Each report also identifies the data a SOC analyst would need to verify a similar incident.
 
-[All 21 summaries](README.en.md) · [Cross-site scripting](#cross-site-scripting-reports) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
+[All 16 summaries](README.en.md) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
 
-## Cross-site scripting reports
+## Authentication
 
-### XSS-05 · Reflected XSS into attribute with angle brackets HTML-encoded
+AUTH-01 demonstrates username enumeration via distinct login error messages and response lengths, followed by automated password brute-force.
 
-The blog displays the search term in both the results heading and the search field. Two Firefox captures show how the field’s attributes changed and confirm JavaScript execution when the pointer entered the field.
-
-[Technical report](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.md) · [Executive summary](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/README.en.md) · [Evidence](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/evidence/) · [SPL](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/spl/search-attribute-review.spl) · [KQL](labs/xss/05-reflected-xss-into-attribute-with-angle-brackets-html-encoded/kql/search-attribute-review.kql)
-
-### XSS-04 · DOM XSS in jQuery selector sink using a hashchange event
-
-The home page uses the URL fragment to scroll to a post. The report examines how jQuery handles the title, what Firefox displayed and why analysts need browser events to verify the behavior.
-
-[Technical report](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.md) · [Executive summary](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/README.en.md) · [Evidence](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/evidence/) · [SPL](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/spl/fragment-print-review.spl) · [KQL](labs/xss/04-dom-xss-in-jquery-selector-sink-using-a-hashchange-event/kql/fragment-print-review.kql)
-
-### XSS-03 · DOM XSS in jQuery anchor `href` attribute sink using `location.search` source
-
-The feedback page takes its **Back** link destination from `returnPath`. The report compares the browser’s link preview with the live `href` attribute and explains the risk of accepting an unchecked URL scheme.
-
-[Technical report](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.md) · [Executive summary](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/README.en.md) · [Evidence](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/evidence/) · [SPL](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/spl/return-path-review.spl) · [KQL](labs/xss/03-dom-xss-in-jquery-anchor-href-attribute-sink-using-location-search-source/kql/return-path-review.kql)
-
-### XSS-02 · DOM XSS in `innerHTML` sink using source `location.search`
-
-The blog rendered the search term as an HTML element in the results heading. Two Firefox captures distinguish a change in DOM structure from JavaScript execution. The report shows how to display the term as text with `textContent`.
-
-[Technical report](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/README.md) · [Executive summary](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/README.en.md) · [Evidence](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/evidence/) · [SPL](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/spl/search-review.spl) · [KQL](labs/xss/02-dom-xss-in-innerhtml-sink-using-source-location-search/kql/search-review.kql)
-
-### XSS-01 · DOM XSS in `document.write` sink using source `location.search`
-
-The search tracker passed a term from `location.search` to `document.write()` as part of an HTML string. Two Chrome DevTools captures show how the DOM changed and confirm JavaScript execution. The report explains why HTTP status alone cannot establish what ran in the browser.
-
-[Technical report](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/README.md) · [Executive summary](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/README.en.md) · [Evidence](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/evidence/) · [SPL](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/spl/search-review.spl) · [KQL](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/kql/search-review.kql)
+| ID | Finding | Summary | Technical report |
+| --- | --- | --- | --- |
+| **AUTH-01** | `POST /login` returned `Incorrect password` (3354 bytes) for valid user `ao` vs `Invalid username` (3352 bytes), enabling brute-force of `abc123`. | [Summary](labs/authentication/01-username-enumeration-via-different-responses/README.en.md) | [Report](labs/authentication/01-username-enumeration-via-different-responses/README.md) |
 
 ## Access Control reports
 
 ### AC-10 · User ID controlled by request parameter with password disclosure
 
-My Account returned the administrator’s plaintext password to the session associated with `wiener`. The report compares the HTML response with the rendered page and the confirmed account deletion in the lab.
+My Account returned the administrator’s plaintext password to the session associated with `wiener`.The report compares the HTML response with the rendered page and the confirmed account deletion in the lab.
 
 [Technical report](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/README.md) · [Executive summary](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/README.en.md) · [Evidence](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/README.md#technical-analysis-and-evidence) · [SPL](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/spl/profile-password-exposure.spl) · [KQL](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/kql/profile-password-exposure.kql)
 
@@ -142,7 +118,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The 21 reports span three categories — Cross-site scripting (5), Access Control (10) and Path Traversal (6).
+The study plan covers 32 topics. The 16 reports are grouped into Access Control (10) and Path Traversal (6).
 
 ### Server-side (14)
 
@@ -163,7 +139,7 @@ The study plan covers 32 topics. The 21 reports span three categories — Cross-
 
 ### Client-side (6)
 
-- [Cross-site scripting (XSS)](labs/xss/README.md)
+- [Cross-site scripting (XSS)](labs/xss/)
 - [Cross-site request forgery (CSRF)](labs/csrf/)
 - [Cross-origin resource sharing (CORS)](labs/cors/)
 - [Clickjacking](labs/clickjacking/)
