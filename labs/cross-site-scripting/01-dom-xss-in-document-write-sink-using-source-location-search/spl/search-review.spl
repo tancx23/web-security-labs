@@ -1,9 +1,0 @@
-index=web earliest=-24h
-| eval request_url=coalesce(url,uri,request_uri), client=coalesce(src_ip,src,clientip,"unknown"), site=coalesce(http_host,dest,host,"unknown")
-| rex field=request_url "[?&]search=(?<raw_term>[^&#]*)"
-| where isnotnull(raw_term)
-| eval term=lower(urldecode(replace(raw_term,"[+]"," ")))
-| where match(term,"<[[:space:]]*[a-z][a-z0-9:-]*([[:space:]/>]|$)") AND match(term,"[[:space:]/]on[a-z]+[[:space:]]*=")
-| stats count AS requests min(_time) AS first_seen max(_time) AS last_seen values(status) AS http_status BY client site
-| convert ctime(first_seen) ctime(last_seen)
-| sort - requests
