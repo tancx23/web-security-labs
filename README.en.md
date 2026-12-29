@@ -2,9 +2,15 @@
 
 **English** | [Tiếng Việt](summary.vi.md) · [Home](README.md) · [32 topics](README.md#topic-index)
 
-**16 reports** · [Access Control (10)](#access-control) · [Path Traversal (6)](#path-traversal)
+**17 reports** · [Cross-site scripting (1)](#cross-site-scripting) · [Access Control (10)](#access-control) · [Path Traversal (6)](#path-traversal)
 
-These reports review HTTP evidence from PortSwigger Web Security Academy. Each entry links to a short impact summary and a technical report covering evidence, remediation and SOC analysis.
+Each entry links to an impact summary and a technical report with evidence, remediation and SOC analysis.
+
+## Cross-site scripting
+
+| ID | Finding | Summary | Technical report |
+| --- | --- | --- | --- |
+| **XSS-01** | The browser executed JavaScript when the search tracker treated a search term as HTML. | [Summary](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/README.en.md) | [Report](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/README.md) |
 
 ## Access Control
 
@@ -38,6 +44,7 @@ All six reports document Linux account records in image service responses. To es
 
 ## Remediation priorities
 
+- **Cross-site scripting** · Create the tracking image with DOM APIs and set the search term with `URLSearchParams.set()`.
 - **Access Control** · Enforce permissions on the server for each resource and operation. Restrict which profile fields users can update.
 - **Path Traversal** · Restrict file access to the image directory and validate the resolved path before opening a file.
 

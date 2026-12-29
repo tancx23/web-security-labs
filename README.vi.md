@@ -2,11 +2,19 @@
 
 [English](README.md) | **Tiếng Việt**
 
-**[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · SOC
+**[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · Chrome DevTools · SOC
 
-Các báo cáo tổng hợp bằng chứng HTTP từ các bài thực hành của PortSwigger, phân tích tác động và đề xuất cách khắc phục. Mỗi báo cáo cũng nêu rõ dữ liệu SOC cần để xác minh sự cố.
+Các báo cáo phân tích request, response và hành vi của trình duyệt trong các bài lab của PortSwigger. Mỗi bài trình bày tác động, cách khắc phục và dữ liệu SOC cần để xác minh sự cố tương tự.
 
-[Tổng hợp 16 báo cáo](summary.vi.md) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
+[Tổng hợp 17 báo cáo](summary.vi.md) · [Cross-site scripting](#báo-cáo-cross-site-scripting) · [Access Control](#báo-cáo-access-control) · [Path Traversal](#báo-cáo-path-traversal) · [32 chủ đề](#danh-mục-chủ-đề)
+
+## Báo cáo Cross-site scripting
+
+### XSS-01 · DOM XSS trong chức năng theo dõi từ khóa tìm kiếm
+
+Chức năng theo dõi tìm kiếm ghép từ khóa từ `location.search` vào chuỗi HTML rồi chuyển cho `document.write()`. Hai ảnh trong Chrome DevTools cho thấy cấu trúc DOM thay đổi và trình duyệt thực thi JavaScript. 
+
+[Báo cáo kỹ thuật](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/README.vi.md) · [Tóm tắt](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/summary.vi.md) · [Bằng chứng](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/evidence/) · [SPL](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/spl/search-review.spl) · [KQL](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/kql/search-review.kql)
 
 ## Báo cáo Access Control
 
@@ -110,7 +118,7 @@ Trong bốn phản hồi ghi nhận bằng Burp Suite, hai phản hồi cùng c�
 
 ## Danh mục chủ đề
 
-Kế hoạch học tập gồm 32 chủ đề. Hiện có 16 báo cáo, gồm 10 bài Access Control và 6 bài Path Traversal.
+Kế hoạch học tập gồm 32 chủ đề. Trong đó, 17 báo cáo thuộc 3 nhóm là Cross-site scripting (1), Access Control (10) và Path Traversal (6).
 
 ### Phía máy chủ (14)
 
@@ -131,7 +139,7 @@ Kế hoạch học tập gồm 32 chủ đề. Hiện có 16 báo cáo, gồm 10
 
 ### Phía trình duyệt (6)
 
-- [Cross-site scripting (XSS)](labs/xss/)
+- [Cross-site scripting (XSS)](labs/xss/README.vi.md)
 - [Cross-site request forgery (CSRF)](labs/csrf/)
 - [Cross-origin resource sharing (CORS)](labs/cors/)
 - [Clickjacking](labs/clickjacking/)

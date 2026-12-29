@@ -2,17 +2,25 @@
 
 **English** | [Tiếng Việt](README.vi.md)
 
-**[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · SOC
+**[tancx23](https://github.com/tancx23)** · PortSwigger Web Security Academy · Burp Suite · Chrome DevTools · SOC
 
-These reports analyze HTTP evidence from PortSwigger training labs, assess impact and recommend fixes. Each report also identifies the data a SOC analyst would need to verify a similar incident.
+These PortSwigger Web Security Academy reports examine HTTP requests, responses and browser behavior. Each report describes the impact, recommends a fix and identifies the evidence a SOC analyst would need to verify a similar incident.
 
-[All 16 summaries](README.en.md) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
+[All 17 summaries](README.en.md) · [Cross-site scripting](#cross-site-scripting-reports) · [Access Control](#access-control-reports) · [Path Traversal](#path-traversal-reports) · [32 topics](#topic-index)
+
+## Cross-site scripting reports
+
+### XSS-01 · DOM XSS in `document.write` sink using source `location.search`
+
+The search tracker passed a term from `location.search` to `document.write()` as part of an HTML string. Two Chrome DevTools captures show how the DOM changed and confirm JavaScript execution. The report explains why HTTP status alone cannot establish what ran in the browser.
+
+[Technical report](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/README.md) · [Executive summary](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/README.en.md) · [Evidence](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/evidence/) · [SPL](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/spl/search-review.spl) · [KQL](labs/xss/01-dom-xss-in-document-write-sink-using-source-location-search/kql/search-review.kql)
 
 ## Access Control reports
 
 ### AC-10 · User ID controlled by request parameter with password disclosure
 
-My Account returned the administrator’s plaintext password to the session associated with `wiener`.The report compares the HTML response with the rendered page and the confirmed account deletion in the lab.
+My Account returned the administrator’s plaintext password to the session associated with `wiener`. The report compares the HTML response with the rendered page and the confirmed account deletion in the lab.
 
 [Technical report](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/README.md) · [Executive summary](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/README.en.md) · [Evidence](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/README.md#technical-analysis-and-evidence) · [SPL](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/spl/profile-password-exposure.spl) · [KQL](labs/access-control/10-user-id-controlled-by-request-parameter-with-password-disclosure/kql/profile-password-exposure.kql)
 
@@ -110,7 +118,7 @@ Two of the four responses captured in Burp Suite shared the same `200 OK` status
 
 ## Topic index
 
-The study plan covers 32 topics. The 16 reports are grouped into Access Control (10) and Path Traversal (6).
+The study plan covers 32 topics. The 17 reports span three categories — Cross-site scripting (1), Access Control (10) and Path Traversal (6).
 
 ### Server-side (14)
 
@@ -131,7 +139,7 @@ The study plan covers 32 topics. The 16 reports are grouped into Access Control 
 
 ### Client-side (6)
 
-- [Cross-site scripting (XSS)](labs/xss/)
+- [Cross-site scripting (XSS)](labs/xss/README.md)
 - [Cross-site request forgery (CSRF)](labs/csrf/)
 - [Cross-origin resource sharing (CORS)](labs/cors/)
 - [Clickjacking](labs/clickjacking/)
